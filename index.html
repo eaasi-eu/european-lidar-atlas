@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>European LiDAR Atlas · EAASI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: institutional, precise, calm — a reference tool for national mapping agencies and industry.
+   IDEA: a survey flight-plan console: navy cockpit bar, the continent as the working surface, campaigns as flight strips.
+   PICTURE: the ETRS89-LAEA map of Europe itself, coloured by the chosen indicator, filling the main pane.
+   COLOUR and TYPE: EAASI navy #1A2340 + teal #3DBFBF only, ice-blue ground; Calibri (Carlito fallback), four sizes.
+   LAYOUT: header with KPIs, controls left, map centre, country sheet right; timeline / table / compare drawer below. */
+:root{color-scheme:light dark;
+--bg:light-dark(#EEF2F8,#0E1430);--panel:light-dark(#FFFFFF,#161E3D);--card:light-dark(#F5F8FF,#1C2548);
+--ink:light-dark(#2C3E50,#E4EAF5);--ink2:light-dark(#1A2340,#FFFFFF);--mut:light-dark(#6B7C95,#9AABC2);
+--line:light-dark(#C8D4E8,#2B3A67);--teal:#3DBFBF;--teal2:light-dark(#2A8F8F,#5FCACA);--navy:#1A2340;--mid:#2B3A67;
+--sea:light-dark(#E3EAF4,#111833);--land:light-dark(#F7F9FD,#1E2850);--landln:light-dark(#C8D4E8,#33416E);
+--s-complete:light-dark(#2A8F8F,#3DBFBF);--s-regional:light-dark(#5FCACA,#2A8F8F);--s-inprogress:light-dark(#B5E6E6,#1E5A66);--s-none:light-dark(#9AABC2,#5A6A88);
+--d0:light-dark(#DDF3F3,#1E4A5A);--d1:light-dark(#A6E0E0,#24707A);--d2:light-dark(#5FCACA,#2A8F8F);--d3:light-dark(#2A8F8F,#3DBFBF);--d4:light-dark(#2B3A67,#8FDCDC);--d5:light-dark(#1A2340,#E6FAFA);
+--o-open:light-dark(#2A8F8F,#3DBFBF);--o-partial:light-dark(#A6E0E0,#24707A);--o-restricted:light-dark(#2B3A67,#C8D4E8);
+--p1:light-dark(#A6E0E0,#24707A);--p2:light-dark(#5FCACA,#2A8F8F);--p3:light-dark(#2A8F8F,#5FCACA);--p4:light-dark(#2B3A67,#B5E6E6);
+--act:light-dark(#2A8F8F,#3DBFBF);--idle:light-dark(#DCE4F0,#2A3560)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Calibri,Carlito,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal2)}button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+header{background:var(--navy);color:#fff;padding:14px max(2vw,16px);display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;border-left:6px solid var(--teal)}
+.brand{display:flex;gap:12px;align-items:center}
+.brand{flex-wrap:wrap}
+.logos{display:flex;gap:8px;flex:none}.lg{display:flex;align-items:center;padding:6px 10px}.lg.w{background:#fff}.lg.d{background:#05081B;outline:1px solid #2B3A67}.lg img{height:40px;width:auto;display:block}
+h1{margin:0;font-size:clamp(24px,2.6vw,32px);line-height:1.05;text-wrap:balance;color:#fff}
+.sub{color:#9AABC2;font-size:14px;margin:2px 0 0}
+.kpis{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.kpi{background:var(--mid);padding:6px 12px;min-width:92px}
+.kpi strong{display:block;font-size:24px;line-height:1.1;color:var(--teal)}
+.kpi span{font-size:13px;color:#C8D4E8;white-space:nowrap}
+.app{display:grid;grid-template-columns:300px minmax(0,1fr) 360px;gap:0;min-height:600px;height:calc(100vh - 92px);max-height:900px}
+aside,.sheet{background:var(--panel);overflow-y:auto;padding:16px}
+aside{border-right:1px solid var(--line)}.sheet{border-left:1px solid var(--line)}
+h2{font-size:17px;color:var(--ink2);margin:0 0 8px}
+h3{font-size:13px;color:var(--mut);margin:16px 0 6px;font-weight:700}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.seg button,.chip{border:1px solid var(--line);background:var(--card);padding:8px 10px;min-height:40px;cursor:pointer;text-align:left;font-size:14px}
+.seg button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:inset 4px 0 0 var(--teal)}
+:root[data-theme=dark] .seg button[aria-pressed=true],:root[data-theme=dark] .chip[aria-pressed=true]{background:var(--teal2);color:#0E1430;border-color:var(--teal2)}
+.chips{display:flex;flex-wrap:wrap;gap:4px}.chip{min-height:34px;padding:5px 10px;font-size:13px}
+input[type=search]{width:100%;padding:10px 12px;border:1px solid var(--line);background:var(--card);font-size:16px}
+input[type=range]{width:100%;accent-color:var(--teal2)}
+label.ck{display:flex;gap:8px;align-items:center;font-size:14px;min-height:34px;cursor:pointer}
+label.ck input{width:18px;height:18px;accent-color:var(--teal2)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px}
+.res{list-style:none;margin:6px 0 0;padding:0}
+.res li button{width:100%;display:flex;justify-content:space-between;gap:8px;border:0;border-bottom:1px solid var(--line);background:none;padding:8px 2px;cursor:pointer;text-align:left;font-size:14px}
+.res li button:hover,.res li button.on{background:var(--card)}
+.res small{color:var(--mut);white-space:nowrap}
+.ghost{border:1px solid var(--line);background:none;padding:6px 10px;cursor:pointer;font-size:13px;min-height:34px}
+.mapwrap{position:relative;background:var(--sea);overflow:hidden}
+#map{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+#map:active{cursor:grabbing}
+.cty{stroke:var(--landln);stroke-width:.6;vector-effect:non-scaling-stroke;transition:opacity .25s}
+.ser{stroke:light-dark(#FFFFFF,#0E1430);stroke-width:1;cursor:pointer}
+.ser:hover{stroke:var(--ink2);stroke-width:1.6}
+.ser.sel{stroke:var(--ink2);stroke-width:2.4}
+.dim{opacity:.22}
+.lbl{font-size:12px;font-weight:700;fill:var(--ink2);paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round;pointer-events:none;text-anchor:middle}
+.legend{position:absolute;left:12px;bottom:12px;background:var(--panel);border:1px solid var(--line);padding:10px 12px;font-size:13px;max-width:260px;box-shadow:0 2px 8px rgba(26,35,64,.12)}
+.legend b{display:block;color:var(--ink2);margin-bottom:4px;font-size:14px}
+.legend div{display:flex;gap:8px;align-items:center;line-height:1.7}
+.sw{width:16px;height:12px;flex:none;border:1px solid var(--line)}
+.yearbox{position:absolute;left:12px;right:12px;top:12px;background:var(--panel);border:1px solid var(--line);padding:8px 12px;display:none;gap:12px;align-items:center;max-width:520px}
+.yearbox.on{display:flex}.yearbox strong{font-size:24px;color:var(--teal2);min-width:52px}
+.zoom{position:absolute;right:12px;top:12px;display:grid;gap:4px}
+.zoom button{width:40px;height:40px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:20px;line-height:1}
+.tip{position:absolute;pointer-events:none;background:var(--navy);color:#fff;padding:6px 10px;font-size:13px;display:none;max-width:240px;z-index:3}
+.tip b{color:var(--teal)}
+.empty{color:var(--mut);font-size:15px;padding:24px 4px}
+.empty svg{width:90px;height:45px;display:block;margin-bottom:10px;opacity:.6}
+.badge{display:inline-block;font-size:13px;padding:2px 8px;border:1px solid var(--line);margin:0 4px 4px 0;background:var(--card)}
+.badge.t{background:var(--teal2);color:#fff;border-color:var(--teal2)}
+:root[data-theme=dark] .badge.t{color:#0E1430}
+.sheet h2{font-size:28px;line-height:1.05;margin:4px 0 6px}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}
+.figs div{background:var(--card);padding:8px 10px;border-top:3px solid var(--teal)}
+.figs span{display:block;font-size:13px;color:var(--mut)}
+.figs b{font-size:15px;color:var(--ink2);line-height:1.3;display:block}
+.sheet p,.sheet li{font-size:15px}.sheet ul{padding-left:18px;margin:4px 0}
+.mini{position:relative;margin:6px 0 2px}
+.mini .ax{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:2px}
+.mrow{position:relative;height:40px;margin:2px 0}
+.mrow i{position:absolute;top:22px;height:12px;background:var(--teal2);min-width:6px}
+.mrow i.og{background:linear-gradient(90deg,var(--teal2),transparent)}
+.mrow i.ap{background:repeating-linear-gradient(135deg,var(--teal2) 0 5px,transparent 5px 9px);border:1px solid var(--teal2)}
+.mrow em{position:absolute;top:0;left:0;right:0;font-style:normal;font-size:13px;line-height:20px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.actions{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.prim{background:var(--navy);color:#fff;border:0;padding:8px 14px;min-height:40px;cursor:pointer}
+.drawer{background:var(--panel);border-top:1px solid var(--line)}
+.tabs{display:flex;gap:2px;padding:0 max(2vw,16px);border-bottom:1px solid var(--line);overflow-x:auto;align-items:end}
+.tabs button{flex:none;border:0;background:none;padding:12px 14px;min-height:44px;cursor:pointer;font-size:15px;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button[aria-selected=true]{border-bottom-color:var(--teal);color:var(--ink2);font-weight:700}
+.tabs .sp{margin-left:auto}
+.pane{padding:16px max(2vw,16px) 24px;display:none}.pane.on{display:block}
+.gantt{min-width:720px}
+.grow{display:grid;grid-template-columns:130px 1fr;align-items:center;border-bottom:1px solid var(--line);cursor:pointer}
+.grow:hover,.grow.on{background:var(--card)}
+.grow>span{font-size:14px;padding:4px 0;font-weight:700;color:var(--ink2)}
+.gtrack{position:relative;height:30px}
+.gtrack i{position:absolute;top:7px;height:16px;min-width:5px;border-radius:1px}
+.gtrack i.og{mask:linear-gradient(90deg,#000 60%,transparent)}
+.gtrack i.ap{opacity:.55;outline:1px dashed var(--ink2);outline-offset:-1px}
+.gaxis{display:grid;grid-template-columns:130px 1fr;font-size:13px;color:var(--mut)}
+.gaxis div{position:relative;height:20px}.gaxis em{position:absolute;font-style:normal;transform:translateX(-50%)}
+.cursor{position:absolute;top:0;bottom:0;width:2px;background:var(--ink2);opacity:.5;pointer-events:none}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{background:var(--mid);color:#fff;text-align:left;padding:8px;cursor:pointer;white-space:nowrap;font-weight:700}
+td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--card)}
+td.n{text-align:right;white-space:nowrap}
+tbody tr{cursor:pointer}
+.cmp th{cursor:default}.cmp td:first-child{color:var(--mut);white-space:nowrap}
+.about{columns:2 340px;column-gap:40px;font-size:15px;max-width:1200px}
+.about h3{break-after:avoid}.about p{margin:0 0 10px}
+footer{background:var(--mid);color:#C8D4E8;padding:12px max(2vw,16px);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between}
+footer a{color:var(--teal)}
+@media(max-width:1100px){.app{grid-template-columns:280px minmax(0,1fr);height:auto;max-height:none}.mapwrap{height:68vh;min-height:460px}.sheet{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:700px){.app{display:flex;flex-direction:column}.mapwrap{order:1;height:62vh;min-height:380px}.mapwrap{height:auto;min-height:0}#map{position:relative;height:58vh;min-height:360px;display:block}.legend{position:static;max-width:none;border:0;border-top:1px solid var(--line);box-shadow:none;display:flex;flex-wrap:wrap;gap:0 14px;padding:10px 16px}.legend b{width:100%}aside{order:2;border-right:0}.sheet{order:3}.kpis{margin-left:0}header{border-left-width:4px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+ <div class="brand">
+  <div class="logos"><span class="lg w"><img src="logo-eaasi.png" alt="EAASI" width="94" height="40"></span><span class="lg d"><img src="logo-lidarmag.png" alt="LIDAR Magazine" width="98" height="40"></span></div>
+  <div><h1>European LiDAR Atlas</h1><p class="sub">National elevation programmes · <i>Elevations for the Nations</i> 2023–2026, checked against public sources to <span id="asof"></span></p></div>
+ </div>
+ <div class="kpis" id="kpis"></div>
+</header>
+
+<div class="app">
+ <aside aria-label="Queries and filters">
+  <h2>Map indicator</h2>
+  <div class="seg" id="ind">
+   <button data-k="status" aria-pressed="true">Coverage status</button>
+   <button data-k="dens" aria-pressed="false">Point density</button>
+   <button data-k="open" aria-pressed="false">Data policy</button>
+   <button data-k="year" aria-pressed="false">Campaigns by year</button>
+   <button data-k="part" aria-pressed="false">Series part</button>
+   <button data-k="dtm" aria-pressed="false">DTM resolution</button>
+   <button data-k="upd" aria-pressed="false">Updated since series</button>
+  </div>
+  <h3>Search country or agency</h3>
+  <input type="search" id="q" placeholder="e.g. IGN, Kartverket, Italy" autocomplete="off">
+  <h3>Coverage status</h3>
+  <div class="chips" id="fStatus"></div>
+  <h3>Scope</h3>
+  <div class="chips" id="fScope"><button class="chip" data-v="all" aria-pressed="true">All</button><button class="chip" data-v="eu" aria-pressed="false">EU-27</button><button class="chip" data-v="noeu" aria-pressed="false">Non-EU</button></div>
+  <h3>Series part</h3>
+  <div class="chips" id="fPart"></div>
+  <h3><span class="row"><span>Minimum density</span><b id="dVal">0 pts/m²</b></span></h3>
+  <input type="range" id="fDens" min="0" max="40" step="1" value="0" aria-label="Minimum density in points per square metre">
+  <label class="ck"><input type="checkbox" id="fOpen"> Open data only</label>
+  <label class="ck"><input type="checkbox" id="fNext"> New campaign running or planned</label>
+  <label class="ck"><input type="checkbox" id="fDtm"> DTM of 1 m or finer</label>
+  <h3 class="row"><span id="count"></span><button class="ghost" id="reset">Clear filters</button></h3>
+  <ul class="res" id="res"></ul>
+ </aside>
+
+ <div class="mapwrap">
+  <svg id="map" role="img" aria-label="Map of Europe coloured by the selected indicator"></svg>
+  <div class="yearbox" id="yearbox"><strong id="yv">2026</strong><input type="range" id="year" min="1997" max="2030" value="2026" aria-label="Year"><span id="yc" style="font-size:13px;white-space:nowrap"></span></div>
+  <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Fit Europe" style="font-size:13px">⤢</button></div>
+  <div class="legend" id="legend"></div>
+  <div class="tip" id="tip"></div>
+ </div>
+
+ <section class="sheet" id="sheet" aria-live="polite"></section>
+</div>
+
+<div class="drawer">
+ <div class="tabs" role="tablist">
+  <button role="tab" data-p="tl" aria-selected="true">Campaign timeline</button>
+  <button role="tab" data-p="tb" aria-selected="false">Data table</button>
+  <button role="tab" data-p="cp" aria-selected="false">Compare <span id="ncmp"></span></button>
+  <button role="tab" data-p="up" aria-selected="false">What changed since the series</button>
+  <button role="tab" data-p="ab" aria-selected="false">Context and sources</button>
+ </div>
+ <div class="pane on" id="p-tl"><div class="scroll"><div class="gantt" id="gantt"></div></div>
+  <p style="font-size:13px;color:var(--mut);margin:10px 0 0"><span id="gleg"></span> Colour shows campaign density (pts/m²); grey: no density stated. Fade: programme still running. Dashed: approximate dates. Poland publishes no campaign dates in the series.</p></div>
+ <div class="pane" id="p-tb"><div class="row" style="margin-bottom:8px"><span style="color:var(--mut)">Click a header to sort · a row to open the profile</span><button class="ghost" id="csv">Copy as CSV</button></div><div class="scroll"><table class="stack" id="tbl"></table></div></div>
+ <div class="pane" id="p-cp"><div id="cmp"></div></div>
+ <div class="pane" id="p-up"><div id="ups"></div></div>
+ <div class="pane" id="p-ab"><div class="about">
+  <h3>What this atlas shows</h3>
+  <p>The 21 countries profiled in the four parts of <i>Elevations for the Nations</i>, published in LIDAR Magazine with EAASI between 2023 and 2026. Each profile starts from what the national agency reported in its part. Where public sources from 2025–2026 show a change (completion, licence, schedule), the profile was updated and the source is listed under “Update”.</p>
+  <p><b>“Not stated”</b> means neither the article nor the sources checked give the figure, not that it does not exist. Countries without an update badge still reflect the date of their series part.</p>
+  <h3>Why it matters</h3>
+  <p>Europe spans about 10 million km² across some 50 states, 27 of them in the EU, with no coordinated lidar programme. The United States, of similar size, has lidar for more than 99% of the country through USGS 3DEP.</p>
+  <p>A decade-old Czech lidar scan outperformed four satellite canopy-height models whose errors ranged from 6.4 to 11.7 m (Moudrý et al., 2026).</p>
+  <h3>European frameworks</h3>
+  <p><b>INSPIRE</b> sets data models, metadata and download services for the Elevation theme, but not density, flight parameters or update cycles. <b>Open Data Directive (EU) 2019/1024</b>: elevation is a high-value dataset. <b>EuroSDR</b> is proposed as a coordination umbrella. <b>EuroGeographics</b> produces EuroDEM, far below national lidar resolution.</p>
+  <h3>Barriers to a pan-European dataset</h3>
+  <p>Different vertical and horizontal reference frames, inconsistent classification schemes, misaligned update cycles, security restrictions (Romania classifies lidar above 9 pts/m² with sensitive content as a state secret), administrative barriers and fragmented funding.</p>
+  <h3>Sources</h3>
+  <p id="src"></p>
+ </div></div>
+</div>
+<footer><span>European Association of Aerial Surveying Industries · <a href="https://www.eaasi.eu">www.eaasi.eu</a> · #EAASI #weareEAASI</span><span>ETRS89-LAEA projection (EPSG:3035) · Boundaries: Natural Earth</span></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const fmt=n=>n==null?'—':String(n);
+const ST={complete:'Complete national coverage',regional:'Complete via regional programmes',inprogress:'First national coverage in progress',partial:'Partial coverage',none:'No national lidar programme'};
+const SS={complete:'Complete',regional:'Regional',inprogress:'In progress',partial:'Partial',none:'None'};
+const OP={open:'Open',partial:'Partly open',restricted:'Restricted',nd:'Not stated'};
+const PART=['','Part I · 2023','Part II · 2024','Part III · 2025','Part IV · 2026'];
+const ROM=['','I','II','III','IV'];
+const DB=[[0,2,'< 2'],[2,5,'2 – 5'],[5,10,'5 – 10'],[10,15,'10 – 15'],[15,25,'15 – 25'],[25,999,'≥ 25']];
+const dbin=v=>v==null?-1:DB.findIndex(b=>v>=b[0]&&v<b[1]);
+const dnum=d=>{if(/ m$/.test(d))return NaN;const m=String(d).match(/\d+(?:\.\d+)?/);return m?parseFloat(m[0]):NaN};
+const LP={FRA:[2.5,46.6],NOR:[9,61.6],SWE:[15.2,62.6],FIN:[26,63.2],GBR:[-1.8,52.8],ITA:[12.6,42.9],GRC:[22.2,39.6],HRV:[15.6,45.5],DNK:[9.2,56.1],PRT:[-8,39.7],ESP:[-3.7,40.1],DEU:[10.3,51],POL:[19.3,52.1],ROU:[24.9,45.9],CHE:[8.1,46.8],AUT:[14.3,47.6],CZE:[15.4,49.8],SVK:[19.6,48.7],SVN:[14.8,46.1],BEL:[4.6,50.6],NLD:[5.7,52.3]};
+const SMALL=new Set(['BEL','NLD','SVN','CHE','AUT','CZE','SVK','HRV','DNK']);
+let D,C,byNum={},byIso={},ind='status',sel=null,year=2026,cmp=[],k=1,sortK='name',sortD=1,ASOF='';
+const F={q:'',status:new Set(),scope:'all',part:new Set(),dens:0,open:false,next:false,dtm:false};
+const active=(c,y)=>c.camp.some(x=>y>=x.s&&y<=x.e);
+function fill(c){
+ if(ind==='status')return c.status==='partial'?'url(#hatchT)':`var(--s-${c.status})`;
+ if(ind==='dens'){const b=dbin(c.dens);return b<0?'url(#hatch)':`var(--d${b})`}
+ if(ind==='open')return c.open==='nd'?'url(#hatch)':`var(--o-${c.open})`;
+ if(ind==='part')return `var(--p${c.part})`;
+ if(ind==='dtm')return c.dtm==null?'url(#hatch)':c.dtm<=0.5?'var(--d4)':c.dtm<=1?'var(--d3)':c.dtm<=2?'var(--d2)':'var(--d1)';
+ if(ind==='year')return active(c,year)?'var(--act)':'var(--idle)';
+ if(ind==='upd')return c.upd?'var(--act)':'var(--idle)';
+}
+function valTxt(c){
+ if(ind==='status')return ST[c.status];
+ if(ind==='dens')return c.densTxt;
+ if(ind==='open')return c.openTxt;
+ if(ind==='part')return PART[c.part];
+ if(ind==='dtm')return c.dtmTxt;
+ if(ind==='upd')return c.upd?c.upd.txt:'As reported in '+PART[c.part];
+ if(ind==='year'){const a=c.camp.filter(x=>year>=x.s&&year<=x.e);return a.length?a.map(x=>x.l+' ('+x.d+' pts/m²)').join(' · '):'No campaign recorded in '+year}
+}
+function legend(){
+ let h='',it=[];
+ if(ind==='status'){h='Coverage status';it=Object.keys(ST).filter(s=>C.some(c=>c.status===s)).map(s=>[s==='partial'?'url(#hatchT)':`var(--s-${s})`,ST[s]])}
+ if(ind==='dens'){h='Latest campaign density (pts/m²)';it=DB.map((b,i)=>[`var(--d${i})`,b[2]]);it.push(['url(#hatch)','Varies or not stated'])}
+ if(ind==='open'){h='Data policy';it=Object.keys(OP).map(s=>[s==='nd'?'url(#hatch)':`var(--o-${s})`,OP[s]])}
+ if(ind==='part'){h='Series part';it=[1,2,3,4].map(p=>[`var(--p${p})`,PART[p]])}
+ if(ind==='dtm'){h='DTM resolution';it=[['var(--d4)','≤ 0.5 m'],['var(--d3)','1 m'],['var(--d2)','2 m'],['var(--d1)','5 m'],['url(#hatch)','Not stated']]}
+ if(ind==='year'){h='Campaigns active in '+year;it=[['var(--act)','Campaign running'],['var(--idle)','No campaign that year']]}
+ if(ind==='upd'){h='Checked against 2025–26 sources';it=[['var(--act)','Updated with new public sources'],['var(--idle)','As reported in the series']]}
+ it.push(['var(--land)','Not yet in the series']);
+ $('#legend').innerHTML='<b>'+esc(h)+'</b>'+it.map(([c,t])=>`<div><svg class="sw" viewBox="0 0 16 12"><rect width="16" height="12" style="fill:${c}"/></svg>${esc(t)}</div>`).join('');
+ $('#yearbox').classList.toggle('on',ind==='year');
+}
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+function pass(c){
+ const q=F.q.trim();
+ if(q&&!norm(c.name+' '+c.agency+' '+c.iso).includes(norm(q)))return false;
+ if(F.status.size&&!F.status.has(c.status))return false;
+ if(F.scope==='eu'&&!c.eu||F.scope==='noeu'&&c.eu)return false;
+ if(F.part.size&&!F.part.has(c.part))return false;
+ if(F.dens>0&&!(c.dens>=F.dens))return false;
+ if(F.open&&c.open!=='open')return false;
+ if(F.next&&!c.nextFlag)return false;
+ if(F.dtm&&!(c.dtm!=null&&c.dtm<=1))return false;
+ return true;
+}
+function chips(id,items,set,key){
+ $(id).innerHTML=items.map(([v,t])=>`<button class="chip" data-v="${v}" aria-pressed="false">${esc(t)}</button>`).join('');
+ $(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=key==='part'?+b.dataset.v:b.dataset.v;set.has(v)?set.delete(v):set.add(v);b.setAttribute('aria-pressed',set.has(v));update()};
+}
+// ---------- map
+const svg=d3.select('#map'),defs=svg.append('defs');
+const pat=defs.append('pattern').attr('id','hatch').attr('width',6).attr('height',6).attr('patternUnits','userSpaceOnUse').attr('patternTransform','rotate(45)');
+pat.append('rect').attr('width',6).attr('height',6).style('fill','var(--idle)');
+pat.append('line').attr('x1',0).attr('y1',0).attr('x2',0).attr('y2',6).style('stroke','var(--mut)').attr('stroke-width',1.4);
+const pt=defs.append('pattern').attr('id','hatchT').attr('width',7).attr('height',7).attr('patternUnits','userSpaceOnUse').attr('patternTransform','rotate(45)');
+pt.append('rect').attr('width',7).attr('height',7).style('fill','var(--s-inprogress)');
+pt.append('line').attr('x1',0).attr('y1',0).attr('x2',0).attr('y2',7).style('stroke','var(--teal2)').attr('stroke-width',3);
+const g=svg.append('g'),gc=g.append('g'),gl=g.append('g');
+const proj=d3.geoAzimuthalEqualArea().rotate([-10,-52]);
+const path=d3.geoPath(proj);
+let feats=[],W=0,H=0;
+const zoom=d3.zoom().scaleExtent([1,10]).on('zoom',e=>{k=e.transform.k;g.attr('transform',e.transform);labels()});
+svg.call(zoom).on('dblclick.zoom',null);
+function fit(){
+ const r=$('#map').getBoundingClientRect();W=r.width;H=r.height;if(!W)return;
+ const pad=W<600?14:30;
+ proj.fitExtent([[pad,pad+10],[W-pad-48,H-pad]],{type:'MultiPoint',coordinates:[[-10,36],[31,36],[30,70],[-8,59],[5,71]]});
+ gc.selectAll('path').attr('d',path);labels(true);
+}
+function labels(rebuild){
+ if(rebuild){gl.selectAll('text').data(C,d=>d.iso).join('text').attr('class','lbl').text(d=>d.name).attr('x',d=>proj(LP[d.iso])[0]).attr('y',d=>proj(LP[d.iso])[1]+4)}
+ const showSmall=W*k>1100;
+ gl.selectAll('text').style('font-size',(12/k)+'px').style('stroke-width',(3/k)+'px').style('display',d=>(!SMALL.has(d.iso)||showSmall)&&pass(d)?null:'none');
+}
+function paint(){
+ gc.selectAll('path.ser').style('fill',d=>fill(d.c)).classed('dim',d=>!pass(d.c)).classed('sel',d=>sel&&d.c.iso===sel.iso);
+ gc.selectAll('path.ser.sel').raise();
+ labels();legend();
+}
+const tip=$('#tip');
+function hover(e,d){
+ const r=$('.mapwrap').getBoundingClientRect();
+ tip.style.display='block';tip.innerHTML=`<b>${esc(d.c.name)}</b>${d.c.upd?' · updated':''}<br>${esc(valTxt(d.c))}`;
+ let x=e.clientX-r.left+14,y=e.clientY-r.top+14;if(x+240>r.width)x-=260;tip.style.left=x+'px';tip.style.top=y+'px';
+}
+// ---------- panels
+function kpis(){
+ const n=C.length,comp=C.filter(c=>c.status==='complete').length,op=C.filter(c=>c.open==='open').length,up=C.filter(c=>c.upd).length,mx=d3.max(C,c=>c.dens);
+ $('#kpis').innerHTML=[[n,'countries profiled'],[comp,'with complete national coverage'],[op,'with open lidar data'],[up,'updated with 2025–26 sources'],[fmt(mx),'pts/m² top national density (Slovakia)']].map(([a,b])=>`<div class="kpi"><strong>${a}</strong><span>${b}</span></div>`).join('');
+}
+function results(){
+ const r=C.filter(pass).sort((a,b)=>a.name.localeCompare(b.name,'en'));
+ $('#count').textContent=r.length+' of '+C.length+' countries';
+ $('#res').innerHTML=r.length?r.map(c=>`<li><button data-i="${c.iso}" class="${sel&&sel.iso===c.iso?'on':''}"><span>${esc(c.name)}${c.upd?' <small style="color:var(--teal2)">● updated</small>':''}</span><small>${esc(ind==='dens'?(c.dens==null?'—':fmt(c.dens)+' pts/m²'):ind==='part'?'Part '+ROM[c.part]:ind==='open'?OP[c.open]:SS[c.status])}</small></button></li>`).join(''):'<li class="empty">No country matches all filters. Try removing one.</li>';
+}
+const MINY=1997,MAXY=2030,px=y=>((y-MINY)/(MAXY-MINY+1)*100);
+const dfmt=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+function sheet(){
+ const s=$('#sheet');
+ if(!sel){
+  s.innerHTML=`<div class="empty"><svg viewBox="0 0 300 150"><polygon points="150,58 18,20 72,20 150,34" fill="#3DBFBF"/><polygon points="150,58 282,20 228,20 150,34" fill="#3DBFBF"/><rect x="128" y="72" width="44" height="10" fill="#3DBFBF"/><rect x="112" y="90" width="76" height="10" fill="#3DBFBF"/><rect x="96" y="108" width="108" height="10" fill="#3DBFBF"/></svg><h2>Select a country</h2>Click a coloured country on the map, in the list or in the timeline to open its profile: agency, density, cycle, licence, products and next steps.<p>Light grey countries have not yet been covered by the series.</p></div>`;return}
+ const c=sel,p=D.meta.parts[c.part-1];
+ s.innerHTML=`<span class="badge t">${esc(PART[c.part])}</span><span class="badge">${c.eu?'EU-27':'Non-EU'}</span>${c.upd?'<span class="badge t">Updated '+esc(ASOF)+'</span>':''}
+ <h2>${esc(c.name)}</h2><p style="margin:0;color:var(--mut)">${esc(c.agency)}</p>
+ <p style="margin:10px 0 0"><b style="color:var(--ink2)">${esc(ST[c.status])}.</b> ${esc(c.statusTxt)}.</p>
+ ${c.upd?`<div style="background:var(--card);border-left:4px solid var(--teal);padding:10px 12px;margin-top:12px"><b style="color:var(--ink2);font-size:14px">Update from public sources</b><p style="margin:4px 0 6px;font-size:15px">${esc(c.upd.txt)}</p><div style="font-size:13px">${c.upd.src.map(x=>`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`).join(' · ')}</div></div>`:''}
+ <div class="figs"><div><span>Point density</span><b>${esc(c.densTxt)}</b></div><div><span>DTM</span><b>${esc(c.dtmTxt)}</b></div><div><span>Update cycle</span><b>${esc(c.cycleTxt)}</b></div><div><span>Data</span><b>${esc(c.openTxt)}</b></div></div>
+ <h3>Campaigns</h3>${c.camp.length?`<div class="mini">${c.camp.map(x=>{const l=px(x.s),w=Math.max(px(x.e+1)-l,1.6);return `<div class="mrow"><i class="${x.ongoing?'og':''} ${x.approx?'ap':''}" style="left:${l}%;width:${w}%"></i><em>${esc(x.l)} · ${x.s}${x.e!==x.s?'–'+x.e:''} · ${esc(x.d)}</em></div>`}).join('')}<div class="ax"><span>${MINY}</span><span>2013</span><span>${MAXY}</span></div></div>`:'<p style="color:var(--mut)">The series publishes no campaign dates.</p>'}
+ <h3>Next steps</h3><p style="margin:0">${esc(c.next)}</p>
+ <h3>Key uses</h3><div>${c.uses.map(u=>`<span class="badge">${esc(u)}</span>`).join('')}</div>
+ <h3>Highlights</h3><ul>${c.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>
+ ${c.portal.length?`<h3>Data access</h3><ul>${c.portal.map(x=>`<li><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a></li>`).join('')}</ul>`:''}
+ <div class="actions"><button class="prim" id="addc">${cmp.includes(c.iso)?'Remove from comparison':'Add to comparison'}</button><button class="ghost" id="clr">Close profile</button></div>
+ <p style="font-size:13px;color:var(--mut)">Series source: <a href="${esc(p.url)}" target="_blank" rel="noopener">Elevations for the Nations, ${esc(PART[c.part])}</a>, LIDAR Magazine, ${esc(dfmt(p.date))}.</p>`;
+ $('#addc').onclick=()=>{cmp.includes(c.iso)?cmp=cmp.filter(x=>x!==c.iso):cmp.length<4?cmp.push(c.iso):0;sheet();compare()};
+ $('#clr').onclick=()=>select(null);
+}
+function gantt(){
+ const rows=C.filter(c=>c.camp.length).sort((a,b)=>d3.min(a.camp,x=>x.s)-d3.min(b.camp,x=>x.s));
+ const ticks=[1997,2001,2005,2009,2013,2017,2021,2025,2029];
+ $('#gantt').innerHTML=`<div class="gaxis"><span></span><div>${ticks.map(t=>`<em style="left:${px(t)}%">${t}</em>`).join('')}</div></div><div style="position:relative">${rows.map(c=>`<div class="grow ${sel&&sel.iso===c.iso?'on':''} ${pass(c)?'':'dim'}" data-i="${c.iso}"><span>${esc(c.name)}</span><div class="gtrack">${c.camp.map(x=>{const v=dnum(x.d);const b=isNaN(v)?-1:dbin(v);return `<i class="${x.ongoing?'og':''} ${x.approx?'ap':''}" title="${esc(x.l+' · '+x.s+(x.e!==x.s?'–'+x.e:'')+' · '+x.d+' pts/m²')}" style="left:${px(x.s)}%;width:${Math.max(px(x.e+1)-px(x.s),0.8)}%;background:${b<0?'var(--mut)':'var(--d'+Math.max(b,1)+')'}"></i>`}).join('')}</div></div>`).join('')}<div style="position:absolute;left:130px;right:0;top:0;bottom:0;pointer-events:none"><div class="cursor" style="left:${px(year)+50/(MAXY-MINY+1)}%"></div></div></div>`;
+}
+const COLS=[['name','Country'],['part','Part'],['status','Status'],['dens','Density'],['dtm','DTM (m)'],['cycle','Cycle (yrs)'],['open','Data'],['next','Next steps']];
+function table(){
+ const r=C.filter(pass).sort((a,b)=>{const x=a[sortK],y=b[sortK];if(x==null)return 1;if(y==null)return -1;return (typeof x==='number'?x-y:String(x).localeCompare(String(y),'en'))*sortD});
+ $('#tbl').innerHTML=`<thead><tr>${COLS.map(([k2,t])=>`<th data-k="${k2}">${t}${sortK===k2?(sortD>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${r.map(c=>`<tr data-i="${c.iso}"><td><b>${esc(c.name)}</b>${c.upd?' <small style="color:var(--teal2)">●</small>':''}</td><td>${ROM[c.part]}</td><td>${esc(ST[c.status])}</td><td>${esc(c.densTxt)}</td><td class="n">${fmt(c.dtm)}</td><td class="n">${fmt(c.cycle)}</td><td>${esc(OP[c.open])}</td><td>${esc(c.next)}</td></tr>`).join('')}</tbody>`;
+}
+function compare(){
+ $('#ncmp').textContent=cmp.length?'('+cmp.length+')':'';
+ if(!cmp.length){$('#cmp').innerHTML='<p class="empty">Open a country profile and choose “Add to comparison”. Up to four countries.</p>';return}
+ const cs=cmp.map(i=>byIso[i]);
+ const rows=[['Agency','agency'],['Status','statusTxt'],['Density','densTxt'],['DTM','dtmTxt'],['Cycle','cycleTxt'],['Data','openTxt'],['Next steps','next']];
+ $('#cmp').innerHTML=`<div class="row" style="margin-bottom:8px"><span></span><button class="ghost" id="cclr">Clear comparison</button></div><div class="scroll"><table class="cmp"><thead><tr><th></th>${cs.map(c=>`<th>${esc(c.name)}</th>`).join('')}</tr></thead><tbody>${rows.map(([t,k2])=>`<tr><td>${t}</td>${cs.map(c=>`<td>${esc(c[k2])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+ $('#cclr').onclick=()=>{cmp=[];compare();sheet()};
+}
+function ups(){
+ const u=C.filter(c=>c.upd);
+ $('#ups').innerHTML=`<p style="margin:0 0 12px;max-width:900px">${u.length} of ${C.length} profiles were checked against public sources from 2025–2026 and updated on ${esc(ASOF)}. The others reflect the date of their series part.</p><div class="scroll"><table class="stack"><thead><tr><th>Country</th><th>What changed</th><th>Sources</th></tr></thead><tbody>${u.map(c=>`<tr data-i="${c.iso}"><td><b>${esc(c.name)}</b></td><td>${esc(c.upd.txt)}</td><td>${c.upd.src.map(x=>`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`).join('<br>')}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function select(c,center){
+ sel=c;try{history.replaceState(null,'',c?'#'+c.iso.toLowerCase():location.pathname+location.search)}catch(e){}
+ paint();results();sheet();gantt();
+ if(c&&center){const [x,y]=proj(LP[c.iso]);const s=Math.max(k,W<600?2:1.6);svg.transition().duration(600).call(zoom.transform,d3.zoomIdentity.translate(W/2-x*s,H/2-y*s).scale(s))}
+}
+function update(){paint();results();gantt();table();$('#dVal').textContent=F.dens+' pts/m²'}
+// ---------- wiring
+$('#ind').onclick=e=>{const b=e.target.closest('button');if(!b)return;ind=b.dataset.k;document.querySelectorAll('#ind button').forEach(x=>x.setAttribute('aria-pressed',x===b));paint();results()};
+$('#q').oninput=e=>{F.q=e.target.value;update()};
+$('#fDens').oninput=e=>{F.dens=+e.target.value;update()};
+$('#fOpen').onchange=e=>{F.open=e.target.checked;update()};
+$('#fNext').onchange=e=>{F.next=e.target.checked;update()};
+$('#fDtm').onchange=e=>{F.dtm=e.target.checked;update()};
+$('#fScope').onclick=e=>{const b=e.target.closest('button');if(!b)return;F.scope=b.dataset.v;document.querySelectorAll('#fScope button').forEach(x=>x.setAttribute('aria-pressed',x===b));update()};
+$('#reset').onclick=()=>{Object.assign(F,{q:'',scope:'all',dens:0,open:false,next:false,dtm:false});F.status.clear();F.part.clear();$('#q').value='';$('#fDens').value=0;['#fOpen','#fNext','#fDtm'].forEach(i=>$(i).checked=false);document.querySelectorAll('aside .chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==='all'));update()};
+$('#year').oninput=e=>{year=+e.target.value;$('#yv').textContent=year;$('#yc').textContent=C.filter(c=>active(c,year)).length+' countries with a campaign';paint();gantt()};
+$('#res').onclick=e=>{const b=e.target.closest('button[data-i]');if(b)select(byIso[b.dataset.i],true)};
+$('#gantt').onclick=e=>{const r=e.target.closest('.grow');if(r)select(byIso[r.dataset.i],true)};
+$('#ups').onclick=e=>{if(e.target.closest('a'))return;const tr=e.target.closest('tr[data-i]');if(tr){select(byIso[tr.dataset.i],true);window.scrollTo({top:0,behavior:'smooth'})}};
+$('#tbl').onclick=e=>{const th=e.target.closest('th');if(th){const k2=th.dataset.k;sortD=sortK===k2?-sortD:1;sortK=k2;table();return}const tr=e.target.closest('tr[data-i]');if(tr){select(byIso[tr.dataset.i],true);window.scrollTo({top:0,behavior:'smooth'})}};
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button[data-p]');if(!b)return;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.p))};
+$('#csv').onclick=async e=>{const r=C.filter(pass);const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const t=['iso,country,series_part,status,density_pts_m2,density_detail,dtm_m,cycle_years,data_policy,next_steps,updated_2026'].concat(r.map(c=>[c.iso,c.name,c.part,ST[c.status],c.dens,c.densTxt,c.dtm,c.cycle,OP[c.open],c.next,c.upd?'yes':'no'].map(q).join(','))).join('\n');try{await navigator.clipboard.writeText(t);e.target.textContent='Copied ✓'}catch(_){e.target.textContent='Copy failed'}setTimeout(()=>e.target.textContent='Copy as CSV',1800)};
+$('#zin').onclick=()=>svg.transition().call(zoom.scaleBy,1.6);
+$('#zout').onclick=()=>svg.transition().call(zoom.scaleBy,1/1.6);
+$('#zfit').onclick=()=>svg.transition().call(zoom.transform,d3.zoomIdentity);
+Promise.all([fetch('data.json').then(r=>r.json()),fetch('europe.topo.json').then(r=>r.json())]).then(([d,t])=>{
+ D=d;C=d.countries;ASOF=dfmt(d.meta.asOf);$('#asof').textContent=ASOF;
+ C.forEach(c=>{byIso[c.iso]=c;byNum[c.num]=c;(c.alias||[]).forEach(a=>byNum[a]=c)});
+ feats=topojson.feature(t,t.objects.c).features;feats.forEach(f=>f.c=byNum[f.id]);
+ gc.selectAll('path').data(feats).join('path').attr('class',d=>'cty'+(d.c?' ser':'')).style('fill',d=>d.c?null:'var(--land)')
+  .on('mousemove',(e,d)=>d.c&&hover(e,d)).on('mouseleave',()=>tip.style.display='none').on('click',(e,d)=>d.c&&select(d.c));
+ chips('#fStatus',Object.keys(SS).filter(s=>C.some(c=>c.status===s)).map(s=>[s,SS[s]]),F.status,'status');
+ chips('#fPart',[1,2,3,4].map(p=>[p,PART[p]]),F.part,'part');
+ $('#src').innerHTML=d.meta.parts.map(p=>`<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(PART[p.n])} — ${p.countries.map(i=>esc(byIso[i].name)).join(', ')}</a>`).join('<br>')+'<br>Country-level 2025–26 sources are listed in each profile and under “What changed since the series”.';
+ $('#gleg').innerHTML=DB.slice(1).map((b,i)=>`<span style="white-space:nowrap;margin-right:10px"><svg class="sw" viewBox="0 0 16 12" style="vertical-align:-1px;margin-right:4px"><rect width="16" height="12" style="fill:var(--d${i+1})"/></svg>${i===0?'< 5':b[2]}</span>`).join('')+'<br>';
+ kpis();fit();update();compare();ups();
+ $('#yc').textContent=C.filter(c=>active(c,year)).length+' countries with a campaign';
+ const h=location.hash.slice(1).toUpperCase();if(byIso[h])select(byIso[h],true);else sheet();
+ new ResizeObserver(()=>fit()).observe($('#map'));
+}).catch(err=>{$('#sheet').innerHTML='<p class="empty">The map data could not be loaded.</p>'});
+}
+</script>
+</body>
+</html>
