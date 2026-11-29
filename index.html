@@ -126,6 +126,7 @@ tr:nth-child(even) td{background:var(--card)}
 td.n{text-align:right;white-space:nowrap}
 tbody tr{cursor:pointer}
 .cmp th{cursor:default}.cmp td:first-child{color:var(--mut);white-space:nowrap}
+.credit{background:var(--navy);color:#fff;border-left:6px solid var(--teal);padding:18px 24px;margin:0 0 24px;max-width:1200px}.credit span{display:block;color:var(--teal);font-weight:700;font-size:14px}.credit p{margin:4px 0 0;font-size:20px;line-height:1.45;max-width:900px}.credit b{color:var(--teal)}
 .about{columns:2 340px;column-gap:40px;font-size:15px;max-width:1200px}
 .about h3{break-after:avoid}.about p{margin:0 0 10px}
 footer{background:var(--mid);color:#C8D4E8;padding:12px max(2vw,16px);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between}
@@ -201,12 +202,10 @@ footer a{color:var(--teal)}
  <div class="pane" id="p-tb"><div class="row" style="margin-bottom:8px"><span style="color:var(--mut)">Click a header to sort · a row to open the profile</span><button class="ghost" id="csv">Copy as CSV</button></div><div class="scroll"><table class="stack" id="tbl"></table></div></div>
  <div class="pane" id="p-cp"><div id="cmp"></div></div>
  <div class="pane" id="p-up"><div id="ups"></div></div>
- <div class="pane" id="p-ab"><div class="about">
+ <div class="pane" id="p-ab"><div class="credit"><span>Authorship</span><p>The <i>Elevations for the Nations</i> articles were written by <b>Ada Perelló</b>, with the collaboration of <b>Stewart Walker</b> and of the national mapping agencies profiled in the series. We are grateful to all of them for their contributions.</p></div><div class="about">
   <h3>What this atlas shows</h3>
   <p>The 21 countries profiled in the four parts of <i>Elevations for the Nations</i>, published in LIDAR Magazine with EAASI between 2023 and 2026. Each profile starts from what the national agency reported in its part. Where public sources from 2025–2026 show a change (completion, licence, schedule), the profile was updated and the source is listed under “Update”.</p>
   <p><b>“Not stated”</b> means neither the article nor the sources checked give the figure, not that it does not exist. Countries without an update badge still reflect the date of their series part.</p>
-  <h3>Authorship and acknowledgements</h3>
-  <p>The <i>Elevations for the Nations</i> articles were written by <b>Ada Perelló</b>, with the collaboration of <b>Stewart Walker</b> and of the national mapping agencies profiled in the series. We thank them all for their contributions.</p>
   <h3>Why it matters</h3>
   <p>Europe spans about 10 million km² across some 50 states, 27 of them in the EU, with no coordinated lidar programme. The United States, of similar size, has lidar for more than 99% of the country through USGS 3DEP.</p>
   <p>A decade-old Czech lidar scan outperformed four satellite canopy-height models whose errors ranged from 6.4 to 11.7 m (Moudrý et al., 2026).</p>
@@ -297,7 +296,6 @@ const pt=defs.append('pattern').attr('id','hatchT').attr('width',7).attr('height
 pt.append('rect').attr('width',7).attr('height',7).style('fill','var(--s-inprogress)');
 pt.append('line').attr('x1',0).attr('y1',0).attr('x2',0).attr('y2',7).style('stroke','var(--teal2)').attr('stroke-width',3);
 const g=svg.append('g'),gi=g.append('g'),gc=g.append('g'),gm=g.append('g'),gl=g.append('g');
-const CAN={src:[-15.8,28.5],dst:[-14.2,35.2]};
 const ENC=[{n:'Ceuta',ll:[-5.32,35.89]},{n:'Melilla',ll:[-2.94,35.29]}];
 const proj=d3.geoAzimuthalEqualArea().rotate([-10,-52]);
 const path=d3.geoPath(proj);
@@ -307,13 +305,8 @@ svg.call(zoom).on('dblclick.zoom',null);
 function fit(){
  const r=$('#map').getBoundingClientRect();W=r.width;H=r.height;if(!W)return;
  const pad=W<600?14:30;
- proj.fitExtent([[pad,pad+10],[W-pad-48,H-pad]],{type:'MultiPoint',coordinates:[[-10,36],[31,36],[30,70],[-8,59],[5,71],[-19,34.4]]});
- const a=proj(CAN.src),b=proj(CAN.dst),dx=b[0]-a[0],dy=b[1]-a[1];
- gc.selectAll('path').attr('d',path).attr('transform',d=>d.properties.inset?`translate(${dx},${dy})`:null);
- const cf=feats.find(f=>f.properties.inset);
- if(cf){const bb=path.bounds(cf),x0=bb[0][0]+dx-10,y0=bb[0][1]+dy-18,w=bb[1][0]-bb[0][0]+20,h=bb[1][1]-bb[0][1]+26;
-  gi.selectAll('*').remove();gi.append('rect').attr('class','inset').attr('x',x0).attr('y',y0).attr('width',w).attr('height',h);
-  gi.append('text').attr('class','ilbl').attr('x',x0+5).attr('y',y0+12).text('Canary Is. (ES)');}
+ proj.fitExtent([[pad,pad+10],[W-pad-48,H-pad]],{type:'MultiPoint',coordinates:[[-10,36],[31,36],[30,70],[-8,59],[5,71],[-18.5,27.4]]});
+ gc.selectAll('path').attr('d',path);
  gm.selectAll('circle').data(ENC).join('circle').attr('class','enc').attr('cx',d=>proj(d.ll)[0]).attr('cy',d=>proj(d.ll)[1])
   .on('mousemove',(e,d)=>hover(e,{c:byIso.ESP,lbl:'Spain · '+d.n})).on('mouseleave',()=>tip.style.display='none').on('click',()=>select(byIso.ESP));
  encs();labels(true);
@@ -321,7 +314,6 @@ function fit(){
 function labels(rebuild){
  if(rebuild){gl.selectAll('text').data(C,d=>d.iso).join('text').attr('class','lbl').text(d=>d.name).attr('x',d=>proj(LP[d.iso])[0]).attr('y',d=>proj(LP[d.iso])[1]+4)}
  const showSmall=W*k>1100;
- gi.select('.ilbl').style('font-size',(10/k)+'px');
  gl.selectAll('text').style('font-size',(12/k)+'px').style('stroke-width',(3/k)+'px').style('display',d=>(!SMALL.has(d.iso)||showSmall)&&pass(d)?null:'none');
 }
 function encs(){gm.selectAll('circle').attr('r',Math.max(2.8/k,0.35))}
