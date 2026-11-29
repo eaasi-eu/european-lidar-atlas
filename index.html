@@ -27,16 +27,17 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Calibri,Carlito,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
 a{color:var(--teal2)}button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-header{background:var(--navy);color:#fff;padding:14px max(2vw,16px);display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;border-left:6px solid var(--teal)}
+header{background:var(--navy);color:#fff;padding:14px max(2vw,16px);display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'brand ctl' 'kpis kpis';gap:12px 24px;align-items:start;border-left:6px solid var(--teal)}
+.brand{grid-area:brand}.hdrctl{grid-area:ctl}
 .brand{display:flex;gap:12px;align-items:center}
 .brand{flex-wrap:wrap}
 .logos{display:flex;gap:8px;flex:none}.lg{display:flex;align-items:center;padding:6px 10px}.lg.w{background:#fff}.lg.d{background:#05081B;outline:1px solid #2B3A67}.lg img{height:40px;width:auto;display:block}
 h1{margin:0;font-size:clamp(24px,2.6vw,32px);line-height:1.05;text-wrap:balance;color:#fff}
 .sub{color:#9AABC2;font-size:14px;margin:2px 0 0}
-.kpis{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.kpis{grid-area:kpis;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
 .themebtn{display:inline-flex;align-items:center;gap:8px;background:transparent;color:#fff;border:1px solid #3DBFBF;padding:8px 14px;min-height:44px;cursor:pointer;font-size:14px;white-space:nowrap;align-self:flex-start}
-.themebtn:hover{background:#2B3A67}.themebtn svg{width:18px;height:18px;flex:none}
-.hdrctl{display:flex;gap:8px;align-self:flex-start;flex-wrap:wrap}.langsel{background:#1A2340;color:#fff;border:1px solid #3DBFBF;padding:8px 10px;min-height:44px;font-size:14px;cursor:pointer}.langsel option{color:#2C3E50;background:#fff}
+.themebtn{width:172px;justify-content:center}.themebtn:hover{background:#2B3A67}.themebtn svg{width:18px;height:18px;flex:none}
+.hdrctl{display:flex;gap:8px;align-self:start;flex-wrap:nowrap}.langsel{background:#1A2340;color:#fff;border:1px solid #3DBFBF;padding:8px 10px;min-height:44px;font-size:14px;cursor:pointer}.langsel option{color:#2C3E50;background:#fff}
 .kpi{background:var(--mid);padding:6px 12px;min-width:92px}
 .kpi strong{display:block;font-size:24px;line-height:1.1;color:var(--teal)}
 .kpi span{font-size:13px;color:#C8D4E8;white-space:nowrap}
@@ -133,7 +134,7 @@ tbody tr{cursor:pointer}
 footer{background:var(--mid);color:#C8D4E8;padding:12px max(2vw,16px);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between}
 footer a{color:var(--teal)}
 @media(max-width:1100px){.app{grid-template-columns:280px minmax(0,1fr);height:auto;max-height:none}.mapwrap{height:68vh;min-height:460px}.sheet{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}}
-@media(max-width:700px){.yearbox{left:12px}.app{display:flex;flex-direction:column}.mapwrap{order:1;height:62vh;min-height:380px}.mapwrap{height:auto;min-height:0}#map{position:relative;height:58vh;min-height:360px;display:block}.legend{position:static;max-width:none;border:0;border-top:1px solid var(--line);box-shadow:none;display:flex;flex-wrap:wrap;gap:0 14px;padding:10px 16px}.legend b{width:100%}aside{order:2;border-right:0}.sheet{order:3}.kpis{margin-left:0}header{border-left-width:4px}}
+@media(max-width:700px){.yearbox{left:12px}.app{display:flex;flex-direction:column}.mapwrap{order:1;height:62vh;min-height:380px}.mapwrap{height:auto;min-height:0}#map{position:relative;height:58vh;min-height:360px;display:block}.legend{position:static;max-width:none;border:0;border-top:1px solid var(--line);box-shadow:none;display:flex;flex-wrap:wrap;gap:0 14px;padding:10px 16px}.legend b{width:100%}aside{order:2;border-right:0}.sheet{order:3}header{border-left-width:4px;grid-template-columns:minmax(0,1fr);grid-template-areas:'brand' 'ctl' 'kpis'}.kpis{justify-content:flex-start}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
