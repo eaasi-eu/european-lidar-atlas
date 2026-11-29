@@ -34,6 +34,8 @@ header{background:var(--navy);color:#fff;padding:14px max(2vw,16px);display:flex
 h1{margin:0;font-size:clamp(24px,2.6vw,32px);line-height:1.05;text-wrap:balance;color:#fff}
 .sub{color:#9AABC2;font-size:14px;margin:2px 0 0}
 .kpis{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.themebtn{display:inline-flex;align-items:center;gap:8px;background:transparent;color:#fff;border:1px solid #3DBFBF;padding:8px 14px;min-height:44px;cursor:pointer;font-size:14px;white-space:nowrap;align-self:flex-start}
+.themebtn:hover{background:#2B3A67}.themebtn svg{width:18px;height:18px;flex:none}
 .kpi{background:var(--mid);padding:6px 12px;min-width:92px}
 .kpi strong{display:block;font-size:24px;line-height:1.1;color:var(--teal)}
 .kpi span{font-size:13px;color:#C8D4E8;white-space:nowrap}
@@ -130,6 +132,7 @@ footer a{color:var(--teal)}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<script>try{var t=localStorage.getItem('atlas-theme');if(t=='light'||t=='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -139,6 +142,7 @@ footer a{color:var(--teal)}
   <div><h1>European LiDAR Atlas</h1><p class="sub">National elevation programmes · <i>Elevations for the Nations</i> 2023–2026, checked against public sources to <span id="asof"></span></p></div>
  </div>
  <div class="kpis" id="kpis"></div>
+ <button class="themebtn" id="theme" type="button"></button>
 </header>
 
 <div class="app">
@@ -394,6 +398,15 @@ $('#csv').onclick=async e=>{const r=C.filter(pass);const q=v=>'"'+String(v??'').
 $('#zin').onclick=()=>svg.transition().call(zoom.scaleBy,1.6);
 $('#zout').onclick=()=>svg.transition().call(zoom.scaleBy,1/1.6);
 $('#zfit').onclick=()=>svg.transition().call(zoom.transform,d3.zoomIdentity);
+const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
+const MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>';
+const root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
+const curTheme=()=>root.dataset.theme==='dark'||root.dataset.theme==='light'?root.dataset.theme:(mq.matches?'dark':'light');
+function themeBtn(){const d=curTheme()==='dark';const b=$('#theme');b.innerHTML=(d?SUN:MOON)+'<span>'+(d?'Light mode':'Dark mode')+'</span>';b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode')}
+$('#theme').onclick=()=>{const t=curTheme()==='dark'?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('atlas-theme',t)}catch(e){}themeBtn()};
+try{mq.addEventListener('change',themeBtn)}catch(e){}
+new MutationObserver(themeBtn).observe(root,{attributes:true,attributeFilter:['data-theme']});
+themeBtn();
 Promise.all([fetch('data.json').then(r=>r.json()),fetch('europe.topo.json').then(r=>r.json())]).then(([d,t])=>{
  D=d;C=d.countries;ASOF=dfmt(d.meta.asOf);$('#asof').textContent=ASOF;
  C.forEach(c=>{byIso[c.iso]=c;byNum[c.num]=c;(c.alias||[]).forEach(a=>byNum[a]=c)});
