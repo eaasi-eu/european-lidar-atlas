@@ -9,7 +9,8 @@ Interactive map of national LiDAR elevation programmes in Europe, based on the *
 
 ## Files
 - `index.html` – the viewer
-- `data.json` – country data (edit this file to update profiles)
+- `data.json` – country data in English (edit this file to update profiles)
+- `lang/*.json` – translations (es, pt, fr, it, de, nl): interface texts and country profiles; English is the default
 - `europe.topo.json` – country boundaries (Natural Earth, simplified)
 - `logo-eaasi.png`, `logo-lidarmag.png` – logos
 
