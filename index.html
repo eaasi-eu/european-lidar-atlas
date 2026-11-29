@@ -39,7 +39,7 @@ h1{margin:0;font-size:clamp(24px,2.6vw,32px);line-height:1.05;text-wrap:balance;
 .kpi{background:var(--mid);padding:6px 12px;min-width:92px}
 .kpi strong{display:block;font-size:24px;line-height:1.1;color:var(--teal)}
 .kpi span{font-size:13px;color:#C8D4E8;white-space:nowrap}
-.app{display:grid;grid-template-columns:300px minmax(0,1fr) 360px;gap:0;min-height:600px;height:calc(100vh - 92px);max-height:900px}
+.app{display:grid;grid-template-columns:300px minmax(0,1fr) 360px;gap:0;min-height:600px;height:calc(100vh - 165px);max-height:900px}
 aside,.sheet{background:var(--panel);overflow-y:auto;padding:16px}
 aside{border-right:1px solid var(--line)}.sheet{border-left:1px solid var(--line)}
 h2{font-size:17px;color:var(--ink2);margin:0 0 8px}
@@ -67,12 +67,15 @@ label.ck input{width:18px;height:18px;accent-color:var(--teal2)}
 .ser:hover{stroke:var(--ink2);stroke-width:1.6}
 .ser.sel{stroke:var(--ink2);stroke-width:2.4}
 .dim{opacity:.22}
+.inset{fill:none;stroke:var(--mut);stroke-width:1;stroke-dasharray:4 3;vector-effect:non-scaling-stroke}
+.ilbl{font-size:10px;fill:var(--mut);pointer-events:none}
+.enc{stroke:light-dark(#FFFFFF,#0E1430);stroke-width:.8;vector-effect:non-scaling-stroke;cursor:pointer}
 .lbl{font-size:12px;font-weight:700;fill:var(--ink2);paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round;pointer-events:none;text-anchor:middle}
-.legend{position:absolute;left:12px;bottom:12px;background:var(--panel);border:1px solid var(--line);padding:10px 12px;font-size:13px;max-width:260px;box-shadow:0 2px 8px rgba(26,35,64,.12)}
+.legend{position:absolute;left:12px;top:12px;background:var(--panel);border:1px solid var(--line);padding:10px 12px;font-size:13px;max-width:260px;box-shadow:0 2px 8px rgba(26,35,64,.12)}
 .legend b{display:block;color:var(--ink2);margin-bottom:4px;font-size:14px}
 .legend div{display:flex;gap:8px;align-items:center;line-height:1.7}
 .sw{width:16px;height:12px;flex:none;border:1px solid var(--line)}
-.yearbox{position:absolute;left:12px;right:12px;top:12px;background:var(--panel);border:1px solid var(--line);padding:8px 12px;display:none;gap:12px;align-items:center;max-width:520px}
+.yearbox{position:absolute;top:12px;left:272px;right:64px;background:var(--panel);border:1px solid var(--line);padding:8px 12px;display:none;gap:12px;align-items:center;max-width:520px}
 .yearbox.on{display:flex}.yearbox strong{font-size:24px;color:var(--teal2);min-width:52px}
 .zoom{position:absolute;right:12px;top:12px;display:grid;gap:4px}
 .zoom button{width:40px;height:40px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:20px;line-height:1}
@@ -128,7 +131,7 @@ tbody tr{cursor:pointer}
 footer{background:var(--mid);color:#C8D4E8;padding:12px max(2vw,16px);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between}
 footer a{color:var(--teal)}
 @media(max-width:1100px){.app{grid-template-columns:280px minmax(0,1fr);height:auto;max-height:none}.mapwrap{height:68vh;min-height:460px}.sheet{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}}
-@media(max-width:700px){.app{display:flex;flex-direction:column}.mapwrap{order:1;height:62vh;min-height:380px}.mapwrap{height:auto;min-height:0}#map{position:relative;height:58vh;min-height:360px;display:block}.legend{position:static;max-width:none;border:0;border-top:1px solid var(--line);box-shadow:none;display:flex;flex-wrap:wrap;gap:0 14px;padding:10px 16px}.legend b{width:100%}aside{order:2;border-right:0}.sheet{order:3}.kpis{margin-left:0}header{border-left-width:4px}}
+@media(max-width:700px){.yearbox{left:12px}.app{display:flex;flex-direction:column}.mapwrap{order:1;height:62vh;min-height:380px}.mapwrap{height:auto;min-height:0}#map{position:relative;height:58vh;min-height:360px;display:block}.legend{position:static;max-width:none;border:0;border-top:1px solid var(--line);box-shadow:none;display:flex;flex-wrap:wrap;gap:0 14px;padding:10px 16px}.legend b{width:100%}aside{order:2;border-right:0}.sheet{order:3}.kpis{margin-left:0}header{border-left-width:4px}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -202,6 +205,8 @@ footer a{color:var(--teal)}
   <h3>What this atlas shows</h3>
   <p>The 21 countries profiled in the four parts of <i>Elevations for the Nations</i>, published in LIDAR Magazine with EAASI between 2023 and 2026. Each profile starts from what the national agency reported in its part. Where public sources from 2025–2026 show a change (completion, licence, schedule), the profile was updated and the source is listed under “Update”.</p>
   <p><b>“Not stated”</b> means neither the article nor the sources checked give the figure, not that it does not exist. Countries without an update badge still reflect the date of their series part.</p>
+  <h3>Authorship and acknowledgements</h3>
+  <p>The <i>Elevations for the Nations</i> articles were written by <b>Ada Perelló</b>, with the collaboration of <b>Stewart Walker</b> and of the national mapping agencies profiled in the series. We thank them all for their contributions.</p>
   <h3>Why it matters</h3>
   <p>Europe spans about 10 million km² across some 50 states, 27 of them in the EU, with no coordinated lidar programme. The United States, of similar size, has lidar for more than 99% of the country through USGS 3DEP.</p>
   <p>A decade-old Czech lidar scan outperformed four satellite canopy-height models whose errors ranged from 6.4 to 11.7 m (Moudrý et al., 2026).</p>
@@ -291,32 +296,45 @@ pat.append('line').attr('x1',0).attr('y1',0).attr('x2',0).attr('y2',6).style('st
 const pt=defs.append('pattern').attr('id','hatchT').attr('width',7).attr('height',7).attr('patternUnits','userSpaceOnUse').attr('patternTransform','rotate(45)');
 pt.append('rect').attr('width',7).attr('height',7).style('fill','var(--s-inprogress)');
 pt.append('line').attr('x1',0).attr('y1',0).attr('x2',0).attr('y2',7).style('stroke','var(--teal2)').attr('stroke-width',3);
-const g=svg.append('g'),gc=g.append('g'),gl=g.append('g');
+const g=svg.append('g'),gi=g.append('g'),gc=g.append('g'),gm=g.append('g'),gl=g.append('g');
+const CAN={src:[-15.8,28.5],dst:[-14.2,35.2]};
+const ENC=[{n:'Ceuta',ll:[-5.32,35.89]},{n:'Melilla',ll:[-2.94,35.29]}];
 const proj=d3.geoAzimuthalEqualArea().rotate([-10,-52]);
 const path=d3.geoPath(proj);
 let feats=[],W=0,H=0;
-const zoom=d3.zoom().scaleExtent([1,10]).on('zoom',e=>{k=e.transform.k;g.attr('transform',e.transform);labels()});
+const zoom=d3.zoom().scaleExtent([1,12]).on('zoom',e=>{k=e.transform.k;g.attr('transform',e.transform);labels();encs()});
 svg.call(zoom).on('dblclick.zoom',null);
 function fit(){
  const r=$('#map').getBoundingClientRect();W=r.width;H=r.height;if(!W)return;
  const pad=W<600?14:30;
- proj.fitExtent([[pad,pad+10],[W-pad-48,H-pad]],{type:'MultiPoint',coordinates:[[-10,36],[31,36],[30,70],[-8,59],[5,71]]});
- gc.selectAll('path').attr('d',path);labels(true);
+ proj.fitExtent([[pad,pad+10],[W-pad-48,H-pad]],{type:'MultiPoint',coordinates:[[-10,36],[31,36],[30,70],[-8,59],[5,71],[-19,34.4]]});
+ const a=proj(CAN.src),b=proj(CAN.dst),dx=b[0]-a[0],dy=b[1]-a[1];
+ gc.selectAll('path').attr('d',path).attr('transform',d=>d.properties.inset?`translate(${dx},${dy})`:null);
+ const cf=feats.find(f=>f.properties.inset);
+ if(cf){const bb=path.bounds(cf),x0=bb[0][0]+dx-10,y0=bb[0][1]+dy-18,w=bb[1][0]-bb[0][0]+20,h=bb[1][1]-bb[0][1]+26;
+  gi.selectAll('*').remove();gi.append('rect').attr('class','inset').attr('x',x0).attr('y',y0).attr('width',w).attr('height',h);
+  gi.append('text').attr('class','ilbl').attr('x',x0+5).attr('y',y0+12).text('Canary Is. (ES)');}
+ gm.selectAll('circle').data(ENC).join('circle').attr('class','enc').attr('cx',d=>proj(d.ll)[0]).attr('cy',d=>proj(d.ll)[1])
+  .on('mousemove',(e,d)=>hover(e,{c:byIso.ESP,lbl:'Spain · '+d.n})).on('mouseleave',()=>tip.style.display='none').on('click',()=>select(byIso.ESP));
+ encs();labels(true);
 }
 function labels(rebuild){
  if(rebuild){gl.selectAll('text').data(C,d=>d.iso).join('text').attr('class','lbl').text(d=>d.name).attr('x',d=>proj(LP[d.iso])[0]).attr('y',d=>proj(LP[d.iso])[1]+4)}
  const showSmall=W*k>1100;
+ gi.select('.ilbl').style('font-size',(10/k)+'px');
  gl.selectAll('text').style('font-size',(12/k)+'px').style('stroke-width',(3/k)+'px').style('display',d=>(!SMALL.has(d.iso)||showSmall)&&pass(d)?null:'none');
 }
+function encs(){gm.selectAll('circle').attr('r',Math.max(2.8/k,0.35))}
 function paint(){
  gc.selectAll('path.ser').style('fill',d=>fill(d.c)).classed('dim',d=>!pass(d.c)).classed('sel',d=>sel&&d.c.iso===sel.iso);
  gc.selectAll('path.ser.sel').raise();
+ gm.selectAll('circle').style('fill',()=>fill(byIso.ESP)).classed('dim',()=>!pass(byIso.ESP));
  labels();legend();
 }
 const tip=$('#tip');
 function hover(e,d){
  const r=$('.mapwrap').getBoundingClientRect();
- tip.style.display='block';tip.innerHTML=`<b>${esc(d.c.name)}</b>${d.c.upd?' · updated':''}<br>${esc(valTxt(d.c))}`;
+ tip.style.display='block';tip.innerHTML=`<b>${esc(d.lbl||d.c.name)}</b>${d.c.upd?' · updated':''}<br>${esc(valTxt(d.c))}`;
  let x=e.clientX-r.left+14,y=e.clientY-r.top+14;if(x+240>r.width)x-=260;tip.style.left=x+'px';tip.style.top=y+'px';
 }
 // ---------- panels
@@ -388,7 +406,7 @@ $('#fNext').onchange=e=>{F.next=e.target.checked;update()};
 $('#fDtm').onchange=e=>{F.dtm=e.target.checked;update()};
 $('#fScope').onclick=e=>{const b=e.target.closest('button');if(!b)return;F.scope=b.dataset.v;document.querySelectorAll('#fScope button').forEach(x=>x.setAttribute('aria-pressed',x===b));update()};
 $('#reset').onclick=()=>{Object.assign(F,{q:'',scope:'all',dens:0,open:false,next:false,dtm:false});F.status.clear();F.part.clear();$('#q').value='';$('#fDens').value=0;['#fOpen','#fNext','#fDtm'].forEach(i=>$(i).checked=false);document.querySelectorAll('aside .chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==='all'));update()};
-$('#year').oninput=e=>{year=+e.target.value;$('#yv').textContent=year;$('#yc').textContent=C.filter(c=>active(c,year)).length+' countries with a campaign';paint();gantt()};
+$('#year').oninput=e=>{year=+e.target.value;$('#yv').textContent=year;$('#yc').textContent=C.filter(c=>active(c,year)).length+' countries active';paint();gantt()};
 $('#res').onclick=e=>{const b=e.target.closest('button[data-i]');if(b)select(byIso[b.dataset.i],true)};
 $('#gantt').onclick=e=>{const r=e.target.closest('.grow');if(r)select(byIso[r.dataset.i],true)};
 $('#ups').onclick=e=>{if(e.target.closest('a'))return;const tr=e.target.closest('tr[data-i]');if(tr){select(byIso[tr.dataset.i],true);window.scrollTo({top:0,behavior:'smooth'})}};
@@ -410,7 +428,7 @@ themeBtn();
 Promise.all([fetch('data.json').then(r=>r.json()),fetch('europe.topo.json').then(r=>r.json())]).then(([d,t])=>{
  D=d;C=d.countries;ASOF=dfmt(d.meta.asOf);$('#asof').textContent=ASOF;
  C.forEach(c=>{byIso[c.iso]=c;byNum[c.num]=c;(c.alias||[]).forEach(a=>byNum[a]=c)});
- feats=topojson.feature(t,t.objects.c).features;feats.forEach(f=>f.c=byNum[f.id]);
+ feats=topojson.feature(t,t.objects.c).features;feats.forEach(f=>{f.c=byNum[String(f.id).replace('C','')];if(f.properties.inset)f.lbl='Spain · Canary Islands'});
  gc.selectAll('path').data(feats).join('path').attr('class',d=>'cty'+(d.c?' ser':'')).style('fill',d=>d.c?null:'var(--land)')
   .on('mousemove',(e,d)=>d.c&&hover(e,d)).on('mouseleave',()=>tip.style.display='none').on('click',(e,d)=>d.c&&select(d.c));
  chips('#fStatus',Object.keys(SS).filter(s=>C.some(c=>c.status===s)).map(s=>[s,SS[s]]),F.status,'status');
@@ -418,7 +436,7 @@ Promise.all([fetch('data.json').then(r=>r.json()),fetch('europe.topo.json').then
  $('#src').innerHTML=d.meta.parts.map(p=>`<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(PART[p.n])} — ${p.countries.map(i=>esc(byIso[i].name)).join(', ')}</a>`).join('<br>')+'<br>Country-level 2025–26 sources are listed in each profile and under “What changed since the series”.';
  $('#gleg').innerHTML=DB.slice(1).map((b,i)=>`<span style="white-space:nowrap;margin-right:10px"><svg class="sw" viewBox="0 0 16 12" style="vertical-align:-1px;margin-right:4px"><rect width="16" height="12" style="fill:var(--d${i+1})"/></svg>${i===0?'< 5':b[2]}</span>`).join('')+'<br>';
  kpis();fit();update();compare();ups();
- $('#yc').textContent=C.filter(c=>active(c,year)).length+' countries with a campaign';
+ $('#yc').textContent=C.filter(c=>active(c,year)).length+' countries active';
  const h=location.hash.slice(1).toUpperCase();if(byIso[h])select(byIso[h],true);else sheet();
  new ResizeObserver(()=>fit()).observe($('#map'));
 }).catch(err=>{$('#sheet').innerHTML='<p class="empty">The map data could not be loaded.</p>'});
