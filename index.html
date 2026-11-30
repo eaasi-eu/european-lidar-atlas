@@ -57,6 +57,7 @@ label.ck{display:flex;gap:8px;align-items:center;font-size:14px;min-height:34px;
 label.ck input{width:18px;height:18px;accent-color:var(--teal2)}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px}
 .res{list-style:none;margin:6px 0 0;padding:0}
+.arts{display:grid;gap:4px;margin-top:8px}.arts a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-size:14px}.arts a:hover{border-color:var(--teal);background:var(--panel)}.arts b{color:var(--ink2);display:block}.arts small{color:var(--mut);font-size:13px;display:block}.arts svg{width:16px;height:16px;flex:none;color:var(--teal2)}
 .res li button{width:100%;display:flex;justify-content:space-between;gap:8px;border:0;border-bottom:1px solid var(--line);background:none;padding:8px 2px;cursor:pointer;text-align:left;font-size:14px}
 .res li button:hover,.res li button.on{background:var(--card)}
 .res small{color:var(--mut);white-space:nowrap}
@@ -176,6 +177,8 @@ footer a{color:var(--teal)}
   <div class="chips" id="fScope"><button class="chip" data-v="all" data-i="all" aria-pressed="true">All</button><button class="chip" data-v="eu" data-i="eu" aria-pressed="false">EU-27</button><button class="chip" data-v="noeu" data-i="noeu" aria-pressed="false">Non-EU</button></div>
   <h3 data-i="partH">Series part</h3>
   <div class="chips" id="fPart"></div>
+  <h3 data-i="artH">Read the articles in LIDAR Magazine</h3>
+  <div class="arts" id="arts"></div>
   <h3><span class="row"><span data-i="minDens">Minimum density</span><b id="dVal">0 pts/m²</b></span></h3>
   <input type="range" id="fDens" min="0" max="40" step="1" value="0" data-ia="minDensAria" aria-label="Minimum density in points per square metre">
   <label class="ck"><input type="checkbox" id="fOpen"> <span data-i="fOpen">Open data only</span></label>
@@ -274,7 +277,7 @@ cmpEmpty:"Open a country profile and choose “Add to comparison”. Up to four 
 upsIntro:"{n} of {t} profiles were checked against public sources from 2025–2026 and updated on {date}. The others reflect the date of their series part.",
 upsWhat:"What changed",upsSrc:"Sources",active:"{n} countries active",
 light:"Light mode",dark:"Dark mode",toLight:"Switch to light mode",toDark:"Switch to dark mode",
-loadErr:"The map data could not be loaded.",canary:"Canary Islands",unit:"pts/m²"};
+loadErr:"The map data could not be loaded.",canary:"Canary Islands",unit:"pts/m²",artH:"Read the articles in LIDAR Magazine",artNew:"opens in a new tab"};
 const LANGS=['en','es','pt','fr','it','de','nl'],COMMA=new Set(['es','pt','fr','it','de','nl']);
 let LANG='en',UI={},CACHE={};
 const T=(k,v)=>String(UI[k]??EN[k]??k).replace(/\{(\w+)\}/g,(m,x)=>v&&v[x]!=null?v[x]:m);
@@ -453,6 +456,8 @@ function statics(){
  chips('#fStatus',['complete','regional','inprogress','partial','none'].filter(s=>C.some(c=>c.status===s)).map(s=>[s,SS(s)]),F.status,'status');
  chips('#fPart',[1,2,3,4].map(p=>[p,PART(p)]),F.part,'part');
  $('#src').innerHTML=D.meta.parts.map(p=>`<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(PART(p.n))} — ${p.countries.map(i=>esc(byIso[i].name)).join(', ')}</a>`).join('<br>')+'<br>'+esc(T('srcNote'));
+ const EXT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+ $('#arts').innerHTML=D.meta.parts.map(p=>`<a href="${esc(p.url)}" target="_blank" rel="noopener" title="${esc('Elevations for the Nations · '+PART(p.n)+' · '+T('artNew'))}"><span><b>${esc(T('part')+' '+ROM[p.n])} · ${esc(dfmt(p.date))}</b><small>${p.countries.map(i=>esc(byIso[i].name)).join(', ')}</small></span>${EXT}</a>`).join('');
  $('#gleg').innerHTML=DB.slice(1).map((b,i)=>`<span style="white-space:nowrap;margin-right:10px"><svg class="sw" viewBox="0 0 16 12" style="vertical-align:-1px;margin-right:4px"><rect width="16" height="12" style="fill:var(--d${i+1})"/></svg>${i===0?'&lt; 5':esc(b[2])}</span>`).join('')+'<br>';
  $('#yc').textContent=T('active',{n:C.filter(c=>active(c,year)).length});
 }
