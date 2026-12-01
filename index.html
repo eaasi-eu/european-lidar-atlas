@@ -148,6 +148,22 @@ tbody tr{cursor:pointer}
 .about h3{break-after:avoid}.about p{margin:0 0 10px}
 footer{background:var(--mid);color:#C8D4E8;padding:12px max(2vw,16px);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between}
 footer a{color:var(--teal)}
+/* bottom dock (desktop): tab bar always visible, panel slides up */
+.dockbtn{display:none}
+@media(min-width:1101px){
+.page{height:100vh;min-height:620px;display:flex;flex-direction:column}
+.page>header{flex:none}
+.page>.app{flex:1 1 0;height:auto;min-height:240px;max-height:none}
+.drawer{flex:none;display:flex;flex-direction:column;box-shadow:0 -6px 16px rgba(26,35,64,.14);position:relative;z-index:3;border-top:3px solid var(--teal)}
+.drawer.open{flex:0 1 clamp(260px,48vh,560px);min-height:200px}
+.drawer .tabs{flex:none}
+.drawer:not(.open) .pane{display:none!important}
+.drawer.open .pane.on{flex:1 1 auto;min-height:0;overflow:auto}
+.drawer:not(.open) .tabs button[aria-selected=true]{border-bottom-color:transparent;font-weight:400;color:inherit}
+.dockbtn{display:inline-flex;align-items:center;gap:8px;margin-left:auto;font-weight:700;color:var(--ink2)!important}
+.dockbtn svg{width:18px;height:18px;color:var(--teal);transition:transform .2s}
+.drawer.open .dockbtn svg{transform:rotate(180deg)}
+}
 @media(max-width:1100px){.app.nosheet{grid-template-columns:280px minmax(0,1fr)}.app{grid-template-columns:280px minmax(0,1fr);height:auto;max-height:none}.mapwrap{height:68vh;min-height:460px}.sheet{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}}
 @media(max-width:700px){.showsheet,.maphint{bottom:auto;top:calc(max(58vh,360px) - 56px)}.yearbox{left:12px}.app{display:flex;flex-direction:column}.mapwrap{order:1;height:62vh;min-height:380px}.mapwrap{height:auto;min-height:0}#map{position:relative;height:58vh;min-height:360px;display:block}.legend{position:static;max-width:none;border:0;border-top:1px solid var(--line);box-shadow:none;display:flex;flex-wrap:wrap;gap:0 14px;padding:10px 16px}.legend b{width:100%}aside{order:2;border-right:0}.sheet{order:3}header{border-left-width:4px;grid-template-columns:minmax(0,1fr);grid-template-areas:'brand' 'ctl' 'kpis'}.kpis{justify-content:flex-start}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
@@ -157,6 +173,7 @@ footer a{color:var(--teal)}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<div class="page">
 <header>
  <div class="brand">
   <div class="logos"><a class="lg w" href="https://www.eaasi.eu" target="_blank" rel="noopener" title="www.eaasi.eu"><img src="logo-eaasi.png" alt="EAASI – www.eaasi.eu" width="94" height="40"></a><a class="lg d" href="https://lidarmag.com" target="_blank" rel="noopener" title="lidarmag.com"><img src="logo-lidarmag.png" alt="LIDAR Magazine – lidarmag.com" width="98" height="40"></a></div>
@@ -216,13 +233,14 @@ footer a{color:var(--teal)}
  <section class="sheet" id="sheet" aria-live="polite"></section>
 </div>
 
-<div class="drawer">
+<div class="drawer" id="drawer">
  <div class="tabs" role="tablist">
   <button role="tab" data-p="tl" aria-selected="true" data-i="tab_tl">Campaign timeline</button>
   <button role="tab" data-p="tb" aria-selected="false" data-i="tab_tb">Data table</button>
   <button role="tab" data-p="cp" aria-selected="false"><span data-i="tab_cp">Compare</span> <span id="ncmp"></span></button>
   <button role="tab" data-p="up" aria-selected="false" data-i="tab_up">What changed since the series</button>
   <button role="tab" data-p="ab" aria-selected="false" data-i="tab_ab">Context and sources</button>
+  <button class="dockbtn" id="dock" type="button" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg><span id="dockL">Show panel</span></button>
  </div>
  <div class="pane on" id="p-tl"><div class="scroll"><div class="gantt" id="gantt"></div></div>
   <p style="font-size:13px;color:var(--mut);margin:10px 0 0"><span id="gleg"></span> <span data-i="gNote"></span></p></div>
@@ -245,6 +263,7 @@ footer a{color:var(--teal)}
  </div></div>
 </div>
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgH" hidden><div class="dlgc"><div class="dlgh"><h2 id="dlgH" data-i="noDataH"></h2><button type="button" id="dlgX" data-ia="closeDlg" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="dlgb"><p data-r="noDataP"></p><div class="dlga"><a href="mailto:info@eaasi.eu?subject=European%20LiDAR%20Atlas" id="dlgMail"><span data-i="mailBtn"></span>&nbsp;· info@eaasi.eu</a><button type="button" id="dlgCopy" data-i="copyMail"></button><button type="button" id="dlgClose" data-i="closeDlg"></button></div></div></div></div>
+</div>
 <footer><span>European Association of Aerial Surveying Industries · <a href="https://www.eaasi.eu">www.eaasi.eu</a> · #EAASI #weareEAASI</span><span data-i="footProj">ETRS89-LAEA projection (EPSG:3035) · Boundaries: Natural Earth</span></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
@@ -295,7 +314,7 @@ cmpEmpty:"Open a country profile and choose “Add to comparison”. Up to four 
 upsIntro:"{n} of {t} profiles were checked against public sources from 2025–2026 and updated on {date}. The others reflect the date of their series part.",
 upsWhat:"What changed",upsSrc:"Sources",active:"{n} countries active",
 light:"Light mode",dark:"Dark mode",toLight:"Switch to light mode",toDark:"Switch to dark mode",
-loadErr:"The map data could not be loaded.",canary:"Canary Islands",unit:"pts/m²",artH:"Read the articles in LIDAR Magazine",artNew:"opens in a new tab",hidePanel:"Hide panel",showPanel:"Show profile",hint:"Click a country to see its profile",noDataBtn:"Why is there no data for my country?",noDataH:"Why is there no data for my country?",noDataP:"This atlas is built on the information provided by the national mapping agencies that collaborated in the *Elevations for the Nations* articles. If you have data for your country, or know who could provide it, contact us at **info@eaasi.eu**. We will be glad to include it in the atlas and to feature you in our next article.",mailBtn:"Write to us",copyMail:"Copy address",copiedMail:"Copied ✓",closeDlg:"Close",greyTip:"Not yet in the series · click to find out why"};
+loadErr:"The map data could not be loaded.",canary:"Canary Islands",unit:"pts/m²",artH:"Read the articles in LIDAR Magazine",artNew:"opens in a new tab",hidePanel:"Hide panel",showPanel:"Show profile",hint:"Click a country to see its profile",noDataBtn:"Why is there no data for my country?",noDataH:"Why is there no data for my country?",noDataP:"This atlas is built on the information provided by the national mapping agencies that collaborated in the *Elevations for the Nations* articles. If you have data for your country, or know who could provide it, contact us at **info@eaasi.eu**. We will be glad to include it in the atlas and to feature you in our next article.",mailBtn:"Write to us",copyMail:"Copy address",copiedMail:"Copied ✓",closeDlg:"Close",greyTip:"Not yet in the series · click to find out why",dockOpen:"Expand panel",dockClose:"Collapse panel"};
 const LANGS=['en','es','pt','fr','it','de','nl'],COMMA=new Set(['es','pt','fr','it','de','nl']);
 let LANG='en',UI={},CACHE={};
 const T=(k,v)=>String(UI[k]??EN[k]??k).replace(/\{(\w+)\}/g,(m,x)=>v&&v[x]!=null?v[x]:m);
@@ -495,7 +514,7 @@ function applyLang(L,data){
   for(const f of TF)c[f]=o[f]!=null?o[f]:c._en[f];
   if(c.upd)c.upd.txt=o.upd!=null?o.upd:c._en.upd;
   c.camp.forEach((x,i)=>x.l=o.camp&&o.camp[i]!=null?o.camp[i]:x._l);}
- statics();kpis();themeBtn();labels(true);update();compare();ups();sheet();
+ statics();kpis();themeBtn();dock();labels(true);update();compare();ups();sheet();
  try{localStorage.setItem('atlas-lang',L)}catch(e){}
 }
 async function setLang(L){
@@ -525,7 +544,8 @@ $('#res').onclick=e=>{const b=e.target.closest('button[data-i]');if(b)select(byI
 $('#gantt').onclick=e=>{const r=e.target.closest('.grow');if(r)select(byIso[r.dataset.i],true)};
 $('#ups').onclick=e=>{if(e.target.closest('a'))return;const tr=e.target.closest('tr[data-i]');if(tr){select(byIso[tr.dataset.i],true);window.scrollTo({top:0,behavior:'smooth'})}};
 $('#tbl').onclick=e=>{const th=e.target.closest('th');if(th){const k2=th.dataset.k;sortD=sortK===k2?-sortD:1;sortK=k2;table();return}const tr=e.target.closest('tr[data-i]');if(tr){select(byIso[tr.dataset.i],true);window.scrollTo({top:0,behavior:'smooth'})}};
-document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button[data-p]');if(!b)return;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.p))};
+function dock(open){const d=$('#drawer');if(open!=null)d.classList.toggle('open',open);const o=d.classList.contains('open');$('#dock').setAttribute('aria-expanded',o);$('#dockL').textContent=T(o?'dockClose':'dockOpen')}
+document.querySelector('.tabs').onclick=e=>{if(e.target.closest('#dock')){dock(!$('#drawer').classList.contains('open'));return}const b=e.target.closest('button[data-p]');if(!b)return;const was=b.getAttribute('aria-selected')==='true'&&$('#drawer').classList.contains('open');document.querySelectorAll('.tabs button[data-p]').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.p));dock(!was)};
 $('#csv').onclick=async e=>{const r=C.filter(pass);const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const t=['iso,country,series_part,status,density_pts_m2,density_detail,dtm_m,cycle_years,data_policy,next_steps,updated_2026'].concat(r.map(c=>[c.iso,c.name,c.part,ST(c.status),c.dens,c.densTxt,c.dtm,c.cycle,OP(c.open),c.next,c.upd?'yes':'no'].map(q).join(','))).join('\n');try{await navigator.clipboard.writeText(t);e.target.textContent=T('copied')}catch(_){e.target.textContent=T('copyFail')}setTimeout(()=>e.target.textContent=T('csv'),1800)};
 $('#zin').onclick=()=>svg.transition().call(zoom.scaleBy,1.6);
 $('#zout').onclick=()=>svg.transition().call(zoom.scaleBy,1/1.6);
