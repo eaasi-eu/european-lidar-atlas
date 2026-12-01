@@ -62,6 +62,15 @@ label.ck input{width:18px;height:18px;accent-color:var(--teal2)}
 .iconbtn{width:40px;height:40px;border:1px solid var(--line);background:var(--card);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;color:var(--ink2);padding:0}.iconbtn:hover{border-color:var(--teal)}.iconbtn svg{width:18px;height:18px}
 .showsheet{position:absolute;right:12px;bottom:12px;background:var(--navy);color:#fff;border:1px solid var(--teal);padding:8px 14px;min-height:44px;cursor:pointer;display:none;align-items:center;gap:8px;font-size:14px;max-width:calc(100% - 24px);box-shadow:0 2px 8px rgba(26,35,64,.25)}.showsheet.on{display:inline-flex}.showsheet svg{width:18px;height:18px;flex:none;color:var(--teal)}.showsheet span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .maphint{position:absolute;right:12px;bottom:12px;background:var(--panel);border:1px solid var(--line);padding:8px 12px;font-size:13px;color:var(--mut);pointer-events:none;display:none;max-width:calc(100% - 24px)}.maphint.on{display:block}
+.lg{text-decoration:none}a.lg:hover{outline:2px solid #3DBFBF;outline-offset:2px}
+.nodata{width:100%;display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--teal);background:transparent;color:var(--ink2);padding:10px 12px;min-height:44px;cursor:pointer;font-size:14px;font-weight:700;margin:0 0 16px}.nodata:hover{background:var(--card)}.nodata svg{width:20px;height:20px;flex:none;color:var(--teal2)}
+.cty.grey{cursor:pointer}.cty.grey:hover{fill:var(--idle)!important}
+.dlg{position:fixed;inset:0;background:rgba(14,20,48,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}.dlg[hidden]{display:none}
+.dlgc{background:var(--panel);color:var(--ink);max-width:580px;width:100%;border-top:6px solid var(--teal);box-shadow:0 12px 40px rgba(0,0,0,.35);max-height:calc(100vh - 32px);overflow:auto}
+.dlgh{background:var(--navy);color:#fff;padding:18px 22px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.dlgh h2{color:#fff;font-size:22px;line-height:1.2;margin:0}
+.dlgh button{background:transparent;border:1px solid #3DBFBF;color:#fff;width:40px;height:40px;cursor:pointer;flex:none;display:inline-flex;align-items:center;justify-content:center}.dlgh svg{width:18px;height:18px}
+.dlgb{padding:18px 22px 22px}.dlgb p{font-size:17px;line-height:1.55;margin:0 0 16px}.dlgb b{color:var(--teal2)}
+.dlga{display:flex;gap:8px;flex-wrap:wrap}.dlga a,.dlga button{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;font-size:15px;cursor:pointer;text-decoration:none}.dlga a{background:var(--navy);color:#fff;border:1px solid var(--navy)}.dlga button{background:transparent;color:var(--ink2);border:1px solid var(--line)}
 .arts{display:grid;gap:4px;margin-top:8px}.arts a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-size:14px}.arts a:hover{border-color:var(--teal);background:var(--panel)}.arts b{color:var(--ink2);display:block}.arts small{color:var(--mut);font-size:13px;display:block}.arts svg{width:16px;height:16px;flex:none;color:var(--teal2)}
 .res li button{width:100%;display:flex;justify-content:space-between;gap:8px;border:0;border-bottom:1px solid var(--line);background:none;padding:8px 2px;cursor:pointer;text-align:left;font-size:14px}
 .res li button:hover,.res li button.on{background:var(--card)}
@@ -150,7 +159,7 @@ footer a{color:var(--teal)}
 <body>
 <header>
  <div class="brand">
-  <div class="logos"><span class="lg w"><img src="logo-eaasi.png" alt="EAASI" width="94" height="40"></span><span class="lg d"><img src="logo-lidarmag.png" alt="LIDAR Magazine" width="98" height="40"></span></div>
+  <div class="logos"><a class="lg w" href="https://www.eaasi.eu" target="_blank" rel="noopener" title="www.eaasi.eu"><img src="logo-eaasi.png" alt="EAASI – www.eaasi.eu" width="94" height="40"></a><a class="lg d" href="https://lidarmag.com" target="_blank" rel="noopener" title="lidarmag.com"><img src="logo-lidarmag.png" alt="LIDAR Magazine – lidarmag.com" width="98" height="40"></a></div>
   <div><h1 data-i="title">European LiDAR Atlas</h1><p class="sub" id="sub"></p></div>
  </div>
  <div class="kpis" id="kpis"></div>
@@ -164,6 +173,7 @@ footer a{color:var(--teal)}
 
 <div class="app nosheet">
  <aside data-ia="asideLbl" aria-label="Queries and filters">
+  <button class="nodata" id="nodata" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.3-2.5 3.9"/><path d="M12 17.2h.01"/></svg><span data-i="noDataBtn">Why is there no data for my country?</span></button>
   <h2 data-i="indH">Map indicator</h2>
   <div class="seg" id="ind">
    <button data-k="status" data-i="ind_status" aria-pressed="true">Coverage status</button>
@@ -234,6 +244,7 @@ footer a{color:var(--teal)}
   <p id="src"></p>
  </div></div>
 </div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgH" hidden><div class="dlgc"><div class="dlgh"><h2 id="dlgH" data-i="noDataH"></h2><button type="button" id="dlgX" data-ia="closeDlg" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="dlgb"><p data-r="noDataP"></p><div class="dlga"><a href="mailto:info@eaasi.eu?subject=European%20LiDAR%20Atlas" id="dlgMail"><span data-i="mailBtn"></span>&nbsp;· info@eaasi.eu</a><button type="button" id="dlgCopy" data-i="copyMail"></button><button type="button" id="dlgClose" data-i="closeDlg"></button></div></div></div></div>
 <footer><span>European Association of Aerial Surveying Industries · <a href="https://www.eaasi.eu">www.eaasi.eu</a> · #EAASI #weareEAASI</span><span data-i="footProj">ETRS89-LAEA projection (EPSG:3035) · Boundaries: Natural Earth</span></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
@@ -284,7 +295,7 @@ cmpEmpty:"Open a country profile and choose “Add to comparison”. Up to four 
 upsIntro:"{n} of {t} profiles were checked against public sources from 2025–2026 and updated on {date}. The others reflect the date of their series part.",
 upsWhat:"What changed",upsSrc:"Sources",active:"{n} countries active",
 light:"Light mode",dark:"Dark mode",toLight:"Switch to light mode",toDark:"Switch to dark mode",
-loadErr:"The map data could not be loaded.",canary:"Canary Islands",unit:"pts/m²",artH:"Read the articles in LIDAR Magazine",artNew:"opens in a new tab",hidePanel:"Hide panel",showPanel:"Show profile",hint:"Click a country to see its profile"};
+loadErr:"The map data could not be loaded.",canary:"Canary Islands",unit:"pts/m²",artH:"Read the articles in LIDAR Magazine",artNew:"opens in a new tab",hidePanel:"Hide panel",showPanel:"Show profile",hint:"Click a country to see its profile",noDataBtn:"Why is there no data for my country?",noDataH:"Why is there no data for my country?",noDataP:"This atlas is built on the information provided by the national mapping agencies that collaborated in the *Elevations for the Nations* articles. If you have data for your country, or know who could provide it, contact us at **info@eaasi.eu**. We will be glad to include it in the atlas and to feature you in our next article.",mailBtn:"Write to us",copyMail:"Copy address",copiedMail:"Copied ✓",closeDlg:"Close",greyTip:"Not yet in the series · click to find out why"};
 const LANGS=['en','es','pt','fr','it','de','nl'],COMMA=new Set(['es','pt','fr','it','de','nl']);
 let LANG='en',UI={},CACHE={};
 const T=(k,v)=>String(UI[k]??EN[k]??k).replace(/\{(\w+)\}/g,(m,x)=>v&&v[x]!=null?v[x]:m);
@@ -520,6 +531,14 @@ $('#zin').onclick=()=>svg.transition().call(zoom.scaleBy,1.6);
 $('#zout').onclick=()=>svg.transition().call(zoom.scaleBy,1/1.6);
 $('#zfit').onclick=()=>svg.transition().call(zoom.transform,d3.zoomIdentity);
 $('#lang').onchange=e=>setLang(e.target.value);
+let lastFocus=null;
+function openDlg(){lastFocus=document.activeElement;tip.style.display='none';$('#dlg').hidden=false;$('#dlgClose').focus()}
+function closeDlg(){$('#dlg').hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+function greyTip(e){const r=$('.mapwrap').getBoundingClientRect();tip.style.display='block';tip.textContent=T('greyTip');let x=e.clientX-r.left+14,y=e.clientY-r.top+14;if(x+240>r.width)x-=260;tip.style.left=x+'px';tip.style.top=y+'px'}
+$('#nodata').onclick=openDlg;$('#dlgX').onclick=closeDlg;$('#dlgClose').onclick=closeDlg;
+$('#dlg').onclick=e=>{if(e.target.id==='dlg')closeDlg()};
+$('#dlg').addEventListener('keydown',e=>{if(e.key==='Escape')closeDlg()});
+$('#dlgCopy').onclick=async e=>{try{await navigator.clipboard.writeText('info@eaasi.eu');e.target.textContent=T('copiedMail')}catch(_){e.target.textContent='info@eaasi.eu'}setTimeout(()=>e.target.textContent=T('copyMail'),1800)};
 $('#showsheet').onclick=()=>{hidden=false;sheetVis();if(window.innerWidth<=1100)$('#sheet').scrollIntoView({behavior:'smooth',block:'start'})};
 const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
 const MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>';
@@ -534,8 +553,8 @@ Promise.all([fetch('data.json').then(r=>r.json()),fetch('europe.topo.json').then
  D=d;C=d.countries;
  C.forEach(c=>{byIso[c.iso]=c;byNum[c.num]=c;(c.alias||[]).forEach(a=>byNum[a]=c);c._en={};for(const f of TF)c._en[f]=c[f];if(c.upd)c._en.upd=c.upd.txt;c.camp.forEach(x=>x._l=x.l)});
  feats=topojson.feature(t,t.objects.c).features;feats.forEach(f=>{f.c=byNum[String(f.id).replace('C','')]});
- gc.selectAll('path').data(feats).join('path').attr('class',d=>'cty'+(d.c?' ser':'')).style('fill',d=>d.c?null:'var(--land)')
-  .on('mousemove',(e,d)=>d.c&&hover(e,d)).on('mouseleave',()=>tip.style.display='none').on('click',(e,d)=>d.c&&select(d.c));
+ gc.selectAll('path').data(feats).join('path').attr('class',d=>'cty'+(d.c?' ser':' grey')).style('fill',d=>d.c?null:'var(--land)')
+  .on('mousemove',(e,d)=>d.c?hover(e,d):greyTip(e)).on('mouseleave',()=>tip.style.display='none').on('click',(e,d)=>d.c?select(d.c):openDlg());
  fit();
  let L='en';try{L=localStorage.getItem('atlas-lang')||'en'}catch(e){}
  await setLang(L);
