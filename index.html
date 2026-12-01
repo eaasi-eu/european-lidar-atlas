@@ -164,6 +164,30 @@ footer a{color:var(--teal)}
 .dockbtn svg{width:18px;height:18px;color:var(--teal);transition:transform .2s}
 .drawer.open .dockbtn svg{transform:rotate(180deg)}
 }
+/* ---- tablet & mobile: profile as bottom sheet ---- */
+.asidetgl{display:none}
+@media(max-width:1100px){
+.sheet{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(100%,760px);max-height:72vh;max-height:72dvh;z-index:40;border:0;border-top:5px solid var(--teal);box-shadow:0 -10px 30px rgba(10,15,35,.35);padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+.sheet .sheetbar .iconbtn:first-child svg,.showsheet svg{transform:rotate(90deg)}
+.showsheet{position:fixed!important;top:auto!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;right:14px;z-index:39}
+}
+/* ---- mobile: compact header, collapsible filters ---- */
+@media(max-width:700px){
+header{padding:10px 14px 12px;gap:10px}
+.brand{gap:8px 10px}
+.lg{padding:3px 7px}.lg img{height:26px}
+h1{font-size:22px}
+.sub{font-size:12.5px;line-height:1.35}
+.hdrctl{width:100%}.langsel{flex:1;min-width:0}
+.themebtn{width:auto;padding:8px 12px}.themebtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.kpis{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px;-webkit-overflow-scrolling:touch}.kpis::-webkit-scrollbar{display:none}
+.kpi{flex:none;padding:5px 10px;min-width:0}.kpi strong{font-size:19px}.kpi span{font-size:12px}
+.asidetgl{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;background:var(--navy);color:#fff;border:0;border-left:4px solid var(--teal);padding:12px 14px;min-height:48px;font-size:15px;font-weight:700;cursor:pointer;margin-bottom:12px}
+.asidetgl svg{width:18px;height:18px;color:var(--teal);transition:transform .2s}
+aside.open .asidetgl svg{transform:rotate(180deg)}
+aside:not(.open)>*:not(.asidetgl):not(.nodata){display:none!important}
+aside:not(.open) .nodata{margin-bottom:0}
+}
 @media(max-width:1100px){.app.nosheet{grid-template-columns:280px minmax(0,1fr)}.app{grid-template-columns:280px minmax(0,1fr);height:auto;max-height:none}.mapwrap{height:68vh;min-height:460px}.sheet{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}}
 @media(max-width:700px){.showsheet,.maphint{bottom:auto;top:calc(max(58vh,360px) - 56px)}.yearbox{left:12px}.app{display:flex;flex-direction:column}.mapwrap{order:1;height:62vh;min-height:380px}.mapwrap{height:auto;min-height:0}#map{position:relative;height:58vh;min-height:360px;display:block}.legend{position:static;max-width:none;border:0;border-top:1px solid var(--line);box-shadow:none;display:flex;flex-wrap:wrap;gap:0 14px;padding:10px 16px}.legend b{width:100%}aside{order:2;border-right:0}.sheet{order:3}header{border-left-width:4px;grid-template-columns:minmax(0,1fr);grid-template-areas:'brand' 'ctl' 'kpis'}.kpis{justify-content:flex-start}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
@@ -190,6 +214,7 @@ footer a{color:var(--teal)}
 
 <div class="app nosheet">
  <aside data-ia="asideLbl" aria-label="Queries and filters">
+  <button class="asidetgl" id="asideTgl" type="button" aria-expanded="false"><span id="asideTglL">Filters and indicators</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
   <button class="nodata" id="nodata" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.3-2.5 3.9"/><path d="M12 17.2h.01"/></svg><span data-i="noDataBtn">Why is there no data for my country?</span></button>
   <h2 data-i="indH">Map indicator</h2>
   <div class="seg" id="ind">
@@ -314,7 +339,7 @@ cmpEmpty:"Open a country profile and choose “Add to comparison”. Up to four 
 upsIntro:"{n} of {t} profiles were checked against public sources from 2025–2026 and updated on {date}. The others reflect the date of their series part.",
 upsWhat:"What changed",upsSrc:"Sources",active:"{n} countries active",
 light:"Light mode",dark:"Dark mode",toLight:"Switch to light mode",toDark:"Switch to dark mode",
-loadErr:"The map data could not be loaded.",canary:"Canary Islands",unit:"pts/m²",artH:"Read the articles in LIDAR Magazine",artNew:"opens in a new tab",hidePanel:"Hide panel",showPanel:"Show profile",hint:"Click a country to see its profile",noDataBtn:"Why is there no data for my country?",noDataH:"Why is there no data for my country?",noDataP:"This atlas is built on the information provided by the national mapping agencies that collaborated in the *Elevations for the Nations* articles. If you have data for your country, or know who could provide it, contact us at **info@eaasi.eu**. We will be glad to include it in the atlas and to feature you in our next article.",mailBtn:"Write to us",copyMail:"Copy address",copiedMail:"Copied ✓",closeDlg:"Close",greyTip:"Not yet in the series · click to find out why",dockOpen:"Expand panel",dockClose:"Collapse panel"};
+loadErr:"The map data could not be loaded.",canary:"Canary Islands",unit:"pts/m²",artH:"Read the articles in LIDAR Magazine",artNew:"opens in a new tab",hidePanel:"Hide panel",showPanel:"Show profile",hint:"Click a country to see its profile",noDataBtn:"Why is there no data for my country?",noDataH:"Why is there no data for my country?",noDataP:"This atlas is built on the information provided by the national mapping agencies that collaborated in the *Elevations for the Nations* articles. If you have data for your country, or know who could provide it, contact us at **info@eaasi.eu**. We will be glad to include it in the atlas and to feature you in our next article.",mailBtn:"Write to us",copyMail:"Copy address",copiedMail:"Copied ✓",closeDlg:"Close",greyTip:"Not yet in the series · click to find out why",dockOpen:"Expand panel",dockClose:"Collapse panel",fltShow:"Show filters and indicators",fltHide:"Hide filters and indicators"};
 const LANGS=['en','es','pt','fr','it','de','nl'],COMMA=new Set(['es','pt','fr','it','de','nl']);
 let LANG='en',UI={},CACHE={};
 const T=(k,v)=>String(UI[k]??EN[k]??k).replace(/\{(\w+)\}/g,(m,x)=>v&&v[x]!=null?v[x]:m);
@@ -514,7 +539,7 @@ function applyLang(L,data){
   for(const f of TF)c[f]=o[f]!=null?o[f]:c._en[f];
   if(c.upd)c.upd.txt=o.upd!=null?o.upd:c._en.upd;
   c.camp.forEach((x,i)=>x.l=o.camp&&o.camp[i]!=null?o.camp[i]:x._l);}
- statics();kpis();themeBtn();dock();labels(true);update();compare();ups();sheet();
+ statics();kpis();themeBtn();dock();asideTgl();labels(true);update();compare();ups();sheet();
  try{const u=new URL(location.href);if(L==='en')u.searchParams.delete('lang');else u.searchParams.set('lang',L);history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(e){}
 }
 async function setLang(L){
@@ -559,7 +584,9 @@ $('#nodata').onclick=openDlg;$('#dlgX').onclick=closeDlg;$('#dlgClose').onclick=
 $('#dlg').onclick=e=>{if(e.target.id==='dlg')closeDlg()};
 $('#dlg').addEventListener('keydown',e=>{if(e.key==='Escape')closeDlg()});
 $('#dlgCopy').onclick=async e=>{try{await navigator.clipboard.writeText('info@eaasi.eu');e.target.textContent=T('copiedMail')}catch(_){e.target.textContent='info@eaasi.eu'}setTimeout(()=>e.target.textContent=T('copyMail'),1800)};
-$('#showsheet').onclick=()=>{hidden=false;sheetVis();if(window.innerWidth<=1100)$('#sheet').scrollIntoView({behavior:'smooth',block:'start'})};
+$('#showsheet').onclick=()=>{hidden=false;sheetVis()};
+function asideTgl(open){const a=$('aside');if(open!=null)a.classList.toggle('open',open);const o=a.classList.contains('open');$('#asideTgl').setAttribute('aria-expanded',o);$('#asideTglL').textContent=T(o?'fltHide':'fltShow')}
+$('#asideTgl').onclick=()=>asideTgl(!$('aside').classList.contains('open'));
 const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
 const MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>';
 const root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
