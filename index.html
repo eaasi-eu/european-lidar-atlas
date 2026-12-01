@@ -515,7 +515,7 @@ function applyLang(L,data){
   if(c.upd)c.upd.txt=o.upd!=null?o.upd:c._en.upd;
   c.camp.forEach((x,i)=>x.l=o.camp&&o.camp[i]!=null?o.camp[i]:x._l);}
  statics();kpis();themeBtn();dock();labels(true);update();compare();ups();sheet();
- try{localStorage.setItem('atlas-lang',L)}catch(e){}
+ try{const u=new URL(location.href);if(L==='en')u.searchParams.delete('lang');else u.searchParams.set('lang',L);history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(e){}
 }
 async function setLang(L){
  if(!LANGS.includes(L))L='en';
@@ -576,7 +576,7 @@ Promise.all([fetch('data.json').then(r=>r.json()),fetch('europe.topo.json').then
  gc.selectAll('path').data(feats).join('path').attr('class',d=>'cty'+(d.c?' ser':' grey')).style('fill',d=>d.c?null:'var(--land)')
   .on('mousemove',(e,d)=>d.c?hover(e,d):greyTip(e)).on('mouseleave',()=>tip.style.display='none').on('click',(e,d)=>d.c?select(d.c):openDlg());
  fit();
- let L='en';try{L=localStorage.getItem('atlas-lang')||'en'}catch(e){}
+ let L=new URLSearchParams(location.search).get('lang')||'en';try{localStorage.removeItem('atlas-lang')}catch(e){}
  await setLang(L);
  const h=location.hash.slice(1).toUpperCase();if(byIso[h])select(byIso[h],true);
  new ResizeObserver(()=>fit()).observe($('#map'));
