@@ -2,10 +2,11 @@
 
 Interactive map of national LiDAR elevation programmes in Europe, based on the *Elevations for the Nations* series (LIDAR Magazine × EAASI, 2023–2026), checked against public sources to 25 November 2026.
 
-## Publish on GitHub Pages
-1. Create a repository and upload all files in this folder to its root.
-2. Settings → Pages → Source: *Deploy from a branch* → branch `main`, folder `/ (root)`.
-3. The atlas is published at `https://<user>.github.io/<repo>/`.
+**Live atlas: https://lidar-atlas.eaasi.eu**
+
+## Publishing
+- GitHub Pages: Settings → Pages → *Deploy from a branch* → `main`, `/ (root)`.
+- Custom domain `lidar-atlas.eaasi.eu`: set in Settings → Pages (stored in the `CNAME` file — do not delete it), with a DNS CNAME record `lidar-atlas` → `eaasi-eu.github.io` in the eaasi.eu DNS (Wix). The `eaasi.eu` domain is verified for the eaasi-eu organisation.
 
 ## Files
 - `index.html` – the viewer
