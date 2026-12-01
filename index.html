@@ -57,6 +57,11 @@ label.ck{display:flex;gap:8px;align-items:center;font-size:14px;min-height:34px;
 label.ck input{width:18px;height:18px;accent-color:var(--teal2)}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px}
 .res{list-style:none;margin:6px 0 0;padding:0}
+.app.nosheet{grid-template-columns:300px minmax(0,1fr)}.app.nosheet .sheet{display:none}
+.sheetbar{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.sheetbar>div:last-child{display:flex;gap:4px;flex:none}
+.iconbtn{width:40px;height:40px;border:1px solid var(--line);background:var(--card);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;color:var(--ink2);padding:0}.iconbtn:hover{border-color:var(--teal)}.iconbtn svg{width:18px;height:18px}
+.showsheet{position:absolute;right:12px;bottom:12px;background:var(--navy);color:#fff;border:1px solid var(--teal);padding:8px 14px;min-height:44px;cursor:pointer;display:none;align-items:center;gap:8px;font-size:14px;max-width:calc(100% - 24px);box-shadow:0 2px 8px rgba(26,35,64,.25)}.showsheet.on{display:inline-flex}.showsheet svg{width:18px;height:18px;flex:none;color:var(--teal)}.showsheet span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.maphint{position:absolute;right:12px;bottom:12px;background:var(--panel);border:1px solid var(--line);padding:8px 12px;font-size:13px;color:var(--mut);pointer-events:none;display:none;max-width:calc(100% - 24px)}.maphint.on{display:block}
 .arts{display:grid;gap:4px;margin-top:8px}.arts a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-size:14px}.arts a:hover{border-color:var(--teal);background:var(--panel)}.arts b{color:var(--ink2);display:block}.arts small{color:var(--mut);font-size:13px;display:block}.arts svg{width:16px;height:16px;flex:none;color:var(--teal2)}
 .res li button{width:100%;display:flex;justify-content:space-between;gap:8px;border:0;border-bottom:1px solid var(--line);background:none;padding:8px 2px;cursor:pointer;text-align:left;font-size:14px}
 .res li button:hover,.res li button.on{background:var(--card)}
@@ -134,8 +139,8 @@ tbody tr{cursor:pointer}
 .about h3{break-after:avoid}.about p{margin:0 0 10px}
 footer{background:var(--mid);color:#C8D4E8;padding:12px max(2vw,16px);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between}
 footer a{color:var(--teal)}
-@media(max-width:1100px){.app{grid-template-columns:280px minmax(0,1fr);height:auto;max-height:none}.mapwrap{height:68vh;min-height:460px}.sheet{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}}
-@media(max-width:700px){.yearbox{left:12px}.app{display:flex;flex-direction:column}.mapwrap{order:1;height:62vh;min-height:380px}.mapwrap{height:auto;min-height:0}#map{position:relative;height:58vh;min-height:360px;display:block}.legend{position:static;max-width:none;border:0;border-top:1px solid var(--line);box-shadow:none;display:flex;flex-wrap:wrap;gap:0 14px;padding:10px 16px}.legend b{width:100%}aside{order:2;border-right:0}.sheet{order:3}header{border-left-width:4px;grid-template-columns:minmax(0,1fr);grid-template-areas:'brand' 'ctl' 'kpis'}.kpis{justify-content:flex-start}}
+@media(max-width:1100px){.app.nosheet{grid-template-columns:280px minmax(0,1fr)}.app{grid-template-columns:280px minmax(0,1fr);height:auto;max-height:none}.mapwrap{height:68vh;min-height:460px}.sheet{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:700px){.showsheet,.maphint{bottom:auto;top:calc(max(58vh,360px) - 56px)}.yearbox{left:12px}.app{display:flex;flex-direction:column}.mapwrap{order:1;height:62vh;min-height:380px}.mapwrap{height:auto;min-height:0}#map{position:relative;height:58vh;min-height:360px;display:block}.legend{position:static;max-width:none;border:0;border-top:1px solid var(--line);box-shadow:none;display:flex;flex-wrap:wrap;gap:0 14px;padding:10px 16px}.legend b{width:100%}aside{order:2;border-right:0}.sheet{order:3}header{border-left-width:4px;grid-template-columns:minmax(0,1fr);grid-template-areas:'brand' 'ctl' 'kpis'}.kpis{justify-content:flex-start}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -157,7 +162,7 @@ footer a{color:var(--teal)}
  </div>
 </header>
 
-<div class="app">
+<div class="app nosheet">
  <aside data-ia="asideLbl" aria-label="Queries and filters">
   <h2 data-i="indH">Map indicator</h2>
   <div class="seg" id="ind">
@@ -193,6 +198,8 @@ footer a{color:var(--teal)}
   <div class="yearbox" id="yearbox"><strong id="yv">2026</strong><input type="range" id="year" min="1997" max="2030" value="2026" data-ia="yearAria" aria-label="Year"><span id="yc" style="font-size:13px;white-space:nowrap"></span></div>
   <div class="zoom"><button id="zin" data-ia="zin" aria-label="Zoom in">+</button><button id="zout" data-ia="zout" aria-label="Zoom out">−</button><button id="zfit" data-ia="zfit" aria-label="Fit Europe" style="font-size:13px">⤢</button></div>
   <div class="legend" id="legend"></div>
+  <button class="showsheet" id="showsheet" type="button"></button>
+  <div class="maphint" id="maphint"></div>
   <div class="tip" id="tip"></div>
  </div>
 
@@ -277,7 +284,7 @@ cmpEmpty:"Open a country profile and choose “Add to comparison”. Up to four 
 upsIntro:"{n} of {t} profiles were checked against public sources from 2025–2026 and updated on {date}. The others reflect the date of their series part.",
 upsWhat:"What changed",upsSrc:"Sources",active:"{n} countries active",
 light:"Light mode",dark:"Dark mode",toLight:"Switch to light mode",toDark:"Switch to dark mode",
-loadErr:"The map data could not be loaded.",canary:"Canary Islands",unit:"pts/m²",artH:"Read the articles in LIDAR Magazine",artNew:"opens in a new tab"};
+loadErr:"The map data could not be loaded.",canary:"Canary Islands",unit:"pts/m²",artH:"Read the articles in LIDAR Magazine",artNew:"opens in a new tab",hidePanel:"Hide panel",showPanel:"Show profile",hint:"Click a country to see its profile"};
 const LANGS=['en','es','pt','fr','it','de','nl'],COMMA=new Set(['es','pt','fr','it','de','nl']);
 let LANG='en',UI={},CACHE={};
 const T=(k,v)=>String(UI[k]??EN[k]??k).replace(/\{(\w+)\}/g,(m,x)=>v&&v[x]!=null?v[x]:m);
@@ -295,6 +302,8 @@ const dnum=d=>{if(/ m$/.test(d))return NaN;const m=String(d).match(/\d+(?:\.\d+)
 const LP={FRA:[2.5,46.6],NOR:[9,61.6],SWE:[15.2,62.6],FIN:[26,63.2],GBR:[-1.8,52.8],ITA:[12.6,42.9],GRC:[22.2,39.6],HRV:[15.6,45.5],DNK:[9.2,56.1],PRT:[-8,39.7],ESP:[-3.7,40.1],DEU:[10.3,51],POL:[19.3,52.1],ROU:[24.9,45.9],CHE:[8.1,46.8],AUT:[14.3,47.6],CZE:[15.4,49.8],SVK:[19.6,48.7],SVN:[14.8,46.1],BEL:[4.6,50.6],NLD:[5.7,52.3]};
 const SMALL=new Set(['BEL','NLD','SVN','CHE','AUT','CZE','SVK','HRV','DNK']);
 const TF=['name','statusTxt','densTxt','openTxt','cycleTxt','dtmTxt','next','uses','notes'];
+let hidden=false;
+const CHR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 6l6 6-6 6M5 6l6 6-6 6"/></svg>',CHL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 6l-6 6 6 6M19 6l-6 6 6 6"/></svg>',XI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 let D,C,byNum={},byIso={},ind='status',sel=null,year=2026,cmp=[],k=1,sortK='name',sortD=1,ASOF='';
 const F={q:'',status:new Set(),scope:'all',part:new Set(),dens:0,open:false,next:false,dtm:false};
 const active=(c,y)=>c.camp.some(x=>y>=x.s&&y<=x.e);
@@ -404,10 +413,9 @@ const LOC={en:'en-GB',es:'es-ES',pt:'pt-PT',fr:'fr-FR',it:'it-IT',de:'de-DE',nl:
 const dfmt=d=>new Date(d).toLocaleDateString(LOC[LANG],{day:'numeric',month:'long',year:'numeric'});
 function sheet(){
  const s=$('#sheet');
- if(!sel){
-  s.innerHTML=`<div class="empty"><svg viewBox="0 0 300 150"><polygon points="150,58 18,20 72,20 150,34" fill="#3DBFBF"/><polygon points="150,58 282,20 228,20 150,34" fill="#3DBFBF"/><rect x="128" y="72" width="44" height="10" fill="#3DBFBF"/><rect x="112" y="90" width="76" height="10" fill="#3DBFBF"/><rect x="96" y="108" width="108" height="10" fill="#3DBFBF"/></svg><h2>${esc(T('selH'))}</h2>${esc(T('selP'))}<p>${esc(T('selP2'))}</p></div>`;return}
+ if(!sel){s.innerHTML='';sheetVis();return}
  const c=sel,p=D.meta.parts[c.part-1];
- s.innerHTML=`<span class="badge t">${esc(PART(c.part))}</span><span class="badge">${esc(c.eu?T('eu'):T('noeu'))}</span>${c.upd?'<span class="badge t">'+esc(T('updBadge',{date:ASOF}))+'</span>':''}
+ s.innerHTML=`<div class="sheetbar"><div><span class="badge t">${esc(PART(c.part))}</span><span class="badge">${esc(c.eu?T('eu'):T('noeu'))}</span>${c.upd?'<span class="badge t">'+esc(T('updBadge',{date:ASOF}))+'</span>':''}</div><div><button class="iconbtn" id="hidep" type="button" aria-label="${esc(T('hidePanel'))}" title="${esc(T('hidePanel'))}">${CHR}</button><button class="iconbtn" id="closep" type="button" aria-label="${esc(T('close'))}" title="${esc(T('close'))}">${XI}</button></div></div>
  <h2>${esc(c.name)}</h2><p style="margin:0;color:var(--mut)">${esc(c.agency)}</p>
  <p style="margin:10px 0 0"><b style="color:var(--ink2)">${esc(ST(c.status))}.</b> ${esc(c.statusTxt)}.</p>
  ${c.upd?`<div style="background:var(--card);border-left:4px solid var(--teal);padding:10px 12px;margin-top:12px"><b style="color:var(--ink2);font-size:14px">${esc(T('updBox'))}</b><p style="margin:4px 0 6px;font-size:15px">${esc(c.upd.txt)}</p><div style="font-size:13px">${c.upd.src.map(x=>`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`).join(' · ')}</div></div>`:''}
@@ -421,6 +429,14 @@ function sheet(){
  <p style="font-size:13px;color:var(--mut)">${esc(T('seriesSrc'))} <a href="${esc(p.url)}" target="_blank" rel="noopener">Elevations for the Nations, ${esc(PART(c.part))}</a>, LIDAR Magazine, ${esc(dfmt(p.date))}.</p>`;
  $('#addc').onclick=()=>{cmp.includes(c.iso)?cmp=cmp.filter(x=>x!==c.iso):cmp.length<4?cmp.push(c.iso):0;sheet();compare()};
  $('#clr').onclick=()=>select(null);
+ $('#closep').onclick=()=>select(null);
+ $('#hidep').onclick=()=>{hidden=true;sheetVis()};
+ sheetVis();
+}
+function sheetVis(){
+ const show=!!sel&&!hidden;$('.app').classList.toggle('nosheet',!show);
+ const sb=$('#showsheet');sb.classList.toggle('on',!!sel&&hidden);if(sel){sb.innerHTML=CHL+'<span>'+esc(T('showPanel')+': '+sel.name)+'</span>';sb.setAttribute('aria-label',T('showPanel')+': '+sel.name)}
+ const mh=$('#maphint');mh.classList.toggle('on',!sel);mh.textContent=T('hint');
 }
 function gantt(){
  const rows=C.filter(c=>c.camp.length).sort((a,b)=>d3.min(a.camp,x=>x.s)-d3.min(b.camp,x=>x.s));
@@ -479,8 +495,8 @@ async function setLang(L){
  catch(e){applyLang('en',null);$('#lang').value='en'}
 }
 function select(c,center){
- sel=c;try{history.replaceState(null,'',c?'#'+c.iso.toLowerCase():location.pathname+location.search)}catch(e){}
- paint();results();sheet();gantt();
+ sel=c;hidden=false;try{history.replaceState(null,'',c?'#'+c.iso.toLowerCase():location.pathname+location.search)}catch(e){}
+ paint();results();sheet();gantt();fit();
  if(c&&center){const [x,y]=proj(LP[c.iso]);const s=Math.max(k,W<600?2:1.6);svg.transition().duration(600).call(zoom.transform,d3.zoomIdentity.translate(W/2-x*s,H/2-y*s).scale(s))}
 }
 function update(){paint();results();gantt();table();$('#dVal').textContent=F.dens+' '+T('unit')}
@@ -504,6 +520,7 @@ $('#zin').onclick=()=>svg.transition().call(zoom.scaleBy,1.6);
 $('#zout').onclick=()=>svg.transition().call(zoom.scaleBy,1/1.6);
 $('#zfit').onclick=()=>svg.transition().call(zoom.transform,d3.zoomIdentity);
 $('#lang').onchange=e=>setLang(e.target.value);
+$('#showsheet').onclick=()=>{hidden=false;sheetVis();if(window.innerWidth<=1100)$('#sheet').scrollIntoView({behavior:'smooth',block:'start'})};
 const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
 const MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>';
 const root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
