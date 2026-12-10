@@ -482,8 +482,9 @@ function results(){
 const MINY=1997,MAXY=2030,px=y=>((y-MINY)/(MAXY-MINY+1)*100);
 const LOC={en:'en-GB',es:'es-ES',pt:'pt-PT',fr:'fr-FR',it:'it-IT',de:'de-DE',nl:'nl-NL'};
 const dfmt=d=>new Date(d).toLocaleDateString(LOC[LANG],{day:'numeric',month:'long',year:'numeric'});
-function qRows(q){const F=[['dens','qDens'],['acc','qAcc'],['crs','qCrs'],['fmt','qFmt'],['cls','qCls'],['veg','qVeg']];return F.filter(f=>q&&q[f[0]]).map(f=>`<div><span>${esc(T(f[1]))}</span><b>${esc(f[0]==='fmt'||f[0]==='crs'?q[f[0]]:loc(q[f[0]]))}</b></div>`).join('')}
-function regTable(r){return `<div class="rtw"><table class="rt"><thead><tr><th>${esc(T('rgReg'))}</th><th>${esc(T('rgType'))}</th><th>${esc(T('rgDens'))}</th><th>${esc(T('rgAcc'))}</th><th>${esc(T('rgYears'))}</th></tr></thead><tbody>${r.map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1]==='pc'?T('tPc'):x[1]==='dem'?T('tDem'):'–')}</td><td>${esc(loc(x[2]))}</td><td>${esc(loc(x[3]))}</td><td>${esc(x[4])}</td></tr>`).join('')}</tbody></table></div>`}
+let QT={};const TQ=s=>QT[s]!=null?QT[s]:s;
+function qRows(q){const F=[['dens','qDens'],['acc','qAcc'],['crs','qCrs'],['fmt','qFmt'],['cls','qCls'],['veg','qVeg']];return F.filter(f=>q&&q[f[0]]).map(f=>`<div><span>${esc(T(f[1]))}</span><b>${esc(f[0]==='fmt'||f[0]==='crs'?TQ(q[f[0]]):loc(TQ(q[f[0]])))}</b></div>`).join('')}
+function regTable(r){return `<div class="rtw"><table class="rt"><thead><tr><th>${esc(T('rgReg'))}</th><th>${esc(T('rgType'))}</th><th>${esc(T('rgDens'))}</th><th>${esc(T('rgAcc'))}</th><th>${esc(T('rgYears'))}</th></tr></thead><tbody>${r.map(x=>`<tr><td>${esc(TQ(x[0]))}</td><td>${esc(x[1]==='pc'?T('tPc'):x[1]==='dem'?T('tDem'):'–')}</td><td>${esc(loc(TQ(x[2])))}</td><td>${esc(loc(TQ(x[3])))}</td><td>${esc(TQ(x[4]))}</td></tr>`).join('')}</tbody></table></div>`}
 function esrc(){const e=D.meta.eurosdr;return `<p class="qsrc">${esc(T('qSrc'))} <a href="${esc(e.u)}" target="_blank" rel="noopener">EuroSDR (PDF)</a></p>`}
 function qBlock(c){if(!c.q&&!c.reg)return '';return `<div class="qbox"><h3>${esc(T('qH'))}</h3>${c.q?`<div class="figs q">${qRows(c.q)}</div>`:''}${c.reg?`<h4>${esc(T('regH'))}</h4>${regTable(c.reg)}`:''}${esrc()}</div>`}
 function xsheet(x){const s=$('#sheet');
@@ -492,7 +493,7 @@ function xsheet(x){const s=$('#sheet');
  <div class="xsnote">${esc(T('xsNote'))}</div>
  <p style="margin:12px 0 0">${esc(x.sum)}</p>
  <div class="figs"><div><span>${esc(T('xsAccess'))}</span><b>${esc(x.acc)}</b></div></div>
- <h3>${esc(T('xsDs'))}</h3>${x.ds.length?`<div class="rtw"><table class="rt"><thead><tr><th>${esc(T('xsDsName'))}</th><th>${esc(T('rgYears'))}</th><th>${esc(T('rgDens'))}</th><th>${esc(T('rgAcc'))}</th></tr></thead><tbody>${x.ds.map(d=>`<tr><td>${esc(d[0])}</td><td>${esc(d[1])}</td><td>${esc(loc(d[2]))}</td><td>${esc(loc(d[3]))}</td></tr>`).join('')}</tbody></table></div>`:`<p style="color:var(--mut)">${esc(T('xsNone'))}</p>`}
+ <h3>${esc(T('xsDs'))}</h3>${x.ds.length?`<div class="rtw"><table class="rt"><thead><tr><th>${esc(T('xsDsName'))}</th><th>${esc(T('rgYears'))}</th><th>${esc(T('rgDens'))}</th><th>${esc(T('rgAcc'))}</th></tr></thead><tbody>${x.ds.map(d=>`<tr><td>${esc(d[0])}</td><td>${esc(TQ(d[1]))}</td><td>${esc(loc(TQ(d[2])))}</td><td>${esc(loc(TQ(d[3])))}</td></tr>`).join('')}</tbody></table></div>`:`<p style="color:var(--mut)">${esc(T('xsNone'))}</p>`}
  ${Object.keys(x.q).length?`<h3>${esc(T('qH'))}</h3><div class="figs q">${qRows(x.q)}</div>`:''}
  ${esrc()}
  <p class="xscontact">${esc(T('xsContact'))}</p>
@@ -568,7 +569,7 @@ function statics(){
  $('#yc').textContent=T('active',{n:C.filter(c=>active(c,year)).length});
 }
 function applyLang(L,data){
- LANG=L;UI=(data&&data.ui)||{};
+ LANG=L;UI=(data&&data.ui)||{};QT=(data&&data.qt)||{};
  ASOF=dfmt(D.meta.asOf);
  for(const c of C){const o=(data&&data.countries&&data.countries[c.iso])||{};
   for(const f of TF)c[f]=o[f]!=null?o[f]:c._en[f];
