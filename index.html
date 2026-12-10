@@ -192,6 +192,21 @@ aside:not(.open) .nodata{margin-bottom:0}
 @media(max-width:700px){.showsheet,.maphint{bottom:auto;top:calc(max(58vh,360px) - 56px)}.yearbox{left:12px}.app{display:flex;flex-direction:column}.mapwrap{order:1;height:62vh;min-height:380px}.mapwrap{height:auto;min-height:0}#map{position:relative;height:58vh;min-height:360px;display:block}.legend{position:static;max-width:none;border:0;border-top:1px solid var(--line);box-shadow:none;display:flex;flex-wrap:wrap;gap:0 14px;padding:10px 16px}.legend b{width:100%}aside{order:2;border-right:0}.sheet{order:3}header{border-left-width:4px;grid-template-columns:minmax(0,1fr);grid-template-areas:'brand' 'ctl' 'kpis'}.kpis{justify-content:flex-start}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.qbox{margin-top:16px;border-top:1px solid var(--line);padding-top:4px}
+.qbox h4{font-size:14px;margin:12px 0 6px;color:var(--ink2)}
+.figs.q{grid-template-columns:1fr}
+.figs.q div{border-top-color:var(--steel,#9AABC2)}
+.figs.q b{font-size:14px;font-weight:400}
+.rtw{overflow-x:auto}
+table.rt{width:100%;border-collapse:collapse;font-size:13px}
+table.rt th,table.rt td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+table.rt th{background:var(--card);font-weight:700;color:var(--ink2);white-space:nowrap}
+.qsrc{font-size:12.5px;color:var(--mut);margin:8px 0 0}
+.xsnote{margin-top:10px;background:var(--card);border-left:4px solid var(--mut);padding:8px 10px;font-size:14px}
+.xscontact{font-size:14px;margin:12px 0 0}
+.cty.grey.xsd{cursor:pointer}
+.cty.grey.sel{stroke:var(--ink2);stroke-width:2px}
 </style>
 <script>try{var t=localStorage.getItem('atlas-theme');if(t=='light'||t=='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -339,7 +354,7 @@ cmpEmpty:"Open a country profile and choose “Add to comparison”. Up to four 
 upsIntro:"{n} of {t} profiles were checked against public sources from 2025–2026 and updated on {date}. The others reflect the date of their series part.",
 upsWhat:"What changed",upsSrc:"Sources",active:"{n} countries active",
 light:"Light mode",dark:"Dark mode",toLight:"Switch to light mode",toDark:"Switch to dark mode",
-loadErr:"The map data could not be loaded.",canary:"Canary Islands",unit:"pts/m²",artH:"Read the articles in LIDAR Magazine",artNew:"opens in a new tab",hidePanel:"Hide panel",showPanel:"Show profile",hint:"Click a country to see its profile",noDataBtn:"Why is there no data for my country?",noDataH:"Why is there no data for my country?",noDataP:"This atlas is built on the information provided by the national mapping agencies that collaborated in the *Elevations for the Nations* articles. If you have data for your country, or know who could provide it, contact us at **info@eaasi.eu**. We will be glad to include it in the atlas and to feature you in our next article.",mailBtn:"Write to us",copyMail:"Copy address",copiedMail:"Copied ✓",closeDlg:"Close",greyTip:"Not yet in the series · click to find out why",dockOpen:"Expand panel",dockClose:"Collapse panel",fltShow:"Show filters and indicators",fltHide:"Hide filters and indicators"};
+loadErr:"The map data could not be loaded.",canary:"Canary Islands",unit:"pts/m²",artH:"Read the articles in LIDAR Magazine",artNew:"opens in a new tab",hidePanel:"Hide panel",showPanel:"Show profile",hint:"Click a country to see its profile",noDataBtn:"Why is there no data for my country?",noDataH:"Why is there no data for my country?",noDataP:"This atlas is built on the information provided by the national mapping agencies that collaborated in the *Elevations for the Nations* articles. If you have data for your country, or know who could provide it, contact us at **info@eaasi.eu**. We will be glad to include it in the atlas and to feature you in our next article.",mailBtn:"Write to us",copyMail:"Copy address",copiedMail:"Copied ✓",closeDlg:"Close",greyTip:"Not yet in the series · click to find out why",dockOpen:"Expand panel",dockClose:"Collapse panel",fltShow:"Show filters and indicators",fltHide:"Hide filters and indicators",qH:"Data quality and format",qAcc:"Absolute accuracy (planimetric / altimetric)",qCrs:"Reference system",qFmt:"Format",qCls:"Classification (ASPRS codes)",qVeg:"Vegetation classes (low · medium · high)",qDens:"Density",qSrc:"Source: EuroSDR Official Publication No. 78 (February 2026), based on a survey of mapping agencies (August–October 2024) and a desk study up to early 2025. Not part of the Elevations for the Nations series.",regH:"Regional datasets",rgReg:"Region",rgType:"Type",rgDens:"pts/m²",rgAcc:"Accuracy plan. / alt. (m)",rgYears:"Years",tPc:"Point cloud",tDem:"Elevation model",xsBadge:"Not in the series",xsNote:"This country is not covered by the Elevations for the Nations series. The information below comes from EuroSDR Official Publication No. 78 (survey 2024–early 2025) and has not been checked with the agency.",xsTip:"Not in the series · EuroSDR data available · click to view",xsDs:"Datasets",xsDsName:"Dataset",xsAccess:"Access",xsNone:"No point cloud dataset reported.",xsContact:"Have newer data for this country? Write to info@eaasi.eu and we will be glad to include it."};
 const LANGS=['en','es','pt','fr','it','de','nl'],COMMA=new Set(['es','pt','fr','it','de','nl']);
 let LANG='en',UI={},CACHE={};
 const T=(k,v)=>String(UI[k]??EN[k]??k).replace(/\{(\w+)\}/g,(m,x)=>v&&v[x]!=null?v[x]:m);
@@ -354,12 +369,12 @@ const PART=p=>T('part')+' '+ROM[p]+' · '+PY[p];
 const DB=[[0,2,'< 2'],[2,5,'2 – 5'],[5,10,'5 – 10'],[10,15,'10 – 15'],[15,25,'15 – 25'],[25,999,'≥ 25']];
 const dbin=v=>v==null?-1:DB.findIndex(b=>v>=b[0]&&v<b[1]);
 const dnum=d=>{if(/ m$/.test(d))return NaN;const m=String(d).match(/\d+(?:\.\d+)?/);return m?parseFloat(m[0]):NaN};
-const LP={FRA:[2.5,46.6],NOR:[9,61.6],SWE:[15.2,62.6],FIN:[26,63.2],GBR:[-1.8,52.8],ITA:[12.6,42.9],GRC:[22.2,39.6],HRV:[15.6,45.5],DNK:[9.2,56.1],PRT:[-8,39.7],ESP:[-3.7,40.1],DEU:[10.3,51],POL:[19.3,52.1],ROU:[24.9,45.9],CHE:[8.1,46.8],AUT:[14.3,47.6],CZE:[15.4,49.8],SVK:[19.6,48.7],SVN:[14.8,46.1],BEL:[4.6,50.6],NLD:[5.7,52.3]};
+const LP={EST:[25.8,58.7],LVA:[25.5,56.9],LTU:[23.9,55.3],LUX:[6.1,49.7],MLT:[14.4,35.9],IRL:[-8,53.2],ISL:[-18.6,64.9],MKD:[21.7,41.6],FRA:[2.5,46.6],NOR:[9,61.6],SWE:[15.2,62.6],FIN:[26,63.2],GBR:[-1.8,52.8],ITA:[12.6,42.9],GRC:[22.2,39.6],HRV:[15.6,45.5],DNK:[9.2,56.1],PRT:[-8,39.7],ESP:[-3.7,40.1],DEU:[10.3,51],POL:[19.3,52.1],ROU:[24.9,45.9],CHE:[8.1,46.8],AUT:[14.3,47.6],CZE:[15.4,49.8],SVK:[19.6,48.7],SVN:[14.8,46.1],BEL:[4.6,50.6],NLD:[5.7,52.3]};
 const SMALL=new Set(['BEL','NLD','SVN','CHE','AUT','CZE','SVK','HRV','DNK']);
 const TF=['name','statusTxt','densTxt','openTxt','cycleTxt','dtmTxt','next','uses','notes'];
 let hidden=false;
 const CHR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 6l6 6-6 6M5 6l6 6-6 6"/></svg>',CHL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 6l-6 6 6 6M19 6l-6 6 6 6"/></svg>',XI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-let D,C,byNum={},byIso={},ind='status',sel=null,year=2026,cmp=[],k=1,sortK='name',sortD=1,ASOF='';
+let D,C,XS=[],byX={},xNum={},byNum={},byIso={},ind='status',sel=null,year=2026,cmp=[],k=1,sortK='name',sortD=1,ASOF='';
 const F={q:'',status:new Set(),scope:'all',part:new Set(),dens:0,open:false,next:false,dtm:false};
 const active=(c,y)=>c.camp.some(x=>y>=x.s&&y<=x.e);
 function fill(c){
@@ -443,6 +458,7 @@ function encs(){gm.selectAll('circle').attr('r',Math.max(2.8/k,0.35))}
 function paint(){
  gc.selectAll('path.ser').style('fill',d=>fill(d.c)).classed('dim',d=>!pass(d.c)).classed('sel',d=>sel&&d.c.iso===sel.iso);
  gc.selectAll('path.ser.sel').raise();
+ gc.selectAll('path.grey').classed('sel',d=>!!(sel&&d.x&&d.x===sel));
  gm.selectAll('circle').style('fill',()=>fill(byIso.ESP)).classed('dim',()=>!pass(byIso.ESP));
  labels();legend();
 }
@@ -466,11 +482,29 @@ function results(){
 const MINY=1997,MAXY=2030,px=y=>((y-MINY)/(MAXY-MINY+1)*100);
 const LOC={en:'en-GB',es:'es-ES',pt:'pt-PT',fr:'fr-FR',it:'it-IT',de:'de-DE',nl:'nl-NL'};
 const dfmt=d=>new Date(d).toLocaleDateString(LOC[LANG],{day:'numeric',month:'long',year:'numeric'});
+function qRows(q){const F=[['dens','qDens'],['acc','qAcc'],['crs','qCrs'],['fmt','qFmt'],['cls','qCls'],['veg','qVeg']];return F.filter(f=>q&&q[f[0]]).map(f=>`<div><span>${esc(T(f[1]))}</span><b>${esc(f[0]==='fmt'||f[0]==='crs'?q[f[0]]:loc(q[f[0]]))}</b></div>`).join('')}
+function regTable(r){return `<div class="rtw"><table class="rt"><thead><tr><th>${esc(T('rgReg'))}</th><th>${esc(T('rgType'))}</th><th>${esc(T('rgDens'))}</th><th>${esc(T('rgAcc'))}</th><th>${esc(T('rgYears'))}</th></tr></thead><tbody>${r.map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1]==='pc'?T('tPc'):x[1]==='dem'?T('tDem'):'–')}</td><td>${esc(loc(x[2]))}</td><td>${esc(loc(x[3]))}</td><td>${esc(x[4])}</td></tr>`).join('')}</tbody></table></div>`}
+function esrc(){const e=D.meta.eurosdr;return `<p class="qsrc">${esc(T('qSrc'))} <a href="${esc(e.u)}" target="_blank" rel="noopener">EuroSDR (PDF)</a></p>`}
+function qBlock(c){if(!c.q&&!c.reg)return '';return `<div class="qbox"><h3>${esc(T('qH'))}</h3>${c.q?`<div class="figs q">${qRows(c.q)}</div>`:''}${c.reg?`<h4>${esc(T('regH'))}</h4>${regTable(c.reg)}`:''}${esrc()}</div>`}
+function xsheet(x){const s=$('#sheet');
+ s.innerHTML=`<div class="sheetbar"><div><span class="badge">${esc(T('xsBadge'))}</span><span class="badge">EuroSDR</span></div><div><button class="iconbtn" id="hidep" type="button" aria-label="${esc(T('hidePanel'))}" title="${esc(T('hidePanel'))}">${CHR}</button><button class="iconbtn" id="closep" type="button" aria-label="${esc(T('close'))}" title="${esc(T('close'))}">${XI}</button></div></div>
+ <h2>${esc(x.name)}</h2>
+ <div class="xsnote">${esc(T('xsNote'))}</div>
+ <p style="margin:12px 0 0">${esc(x.sum)}</p>
+ <div class="figs"><div><span>${esc(T('xsAccess'))}</span><b>${esc(x.acc)}</b></div></div>
+ <h3>${esc(T('xsDs'))}</h3>${x.ds.length?`<div class="rtw"><table class="rt"><thead><tr><th>${esc(T('xsDsName'))}</th><th>${esc(T('rgYears'))}</th><th>${esc(T('rgDens'))}</th><th>${esc(T('rgAcc'))}</th></tr></thead><tbody>${x.ds.map(d=>`<tr><td>${esc(d[0])}</td><td>${esc(d[1])}</td><td>${esc(loc(d[2]))}</td><td>${esc(loc(d[3]))}</td></tr>`).join('')}</tbody></table></div>`:`<p style="color:var(--mut)">${esc(T('xsNone'))}</p>`}
+ ${Object.keys(x.q).length?`<h3>${esc(T('qH'))}</h3><div class="figs q">${qRows(x.q)}</div>`:''}
+ ${esrc()}
+ <p class="xscontact">${esc(T('xsContact'))}</p>
+ <div class="actions"><button class="ghost" id="clr">${esc(T('close'))}</button></div>`;
+ $('#clr').onclick=()=>select(null);$('#closep').onclick=()=>select(null);$('#hidep').onclick=()=>{hidden=true;sheetVis()};sheetVis()}
+function xTip(e,x){const r=$('.mapwrap').getBoundingClientRect();tip.style.display='block';tip.innerHTML=`<b>${esc(x.name)}</b>${esc(T('xsTip'))}`;let px=e.clientX-r.left+14,y=e.clientY-r.top+14;if(px+240>r.width)px-=260;tip.style.left=px+'px';tip.style.top=y+'px'}
 function sheet(){
  const s=$('#sheet');
  if(!sel){s.innerHTML='';sheetVis();return}
+ if(sel.xs){xsheet(sel);return}
  const c=sel,p=D.meta.parts[c.part-1];
- s.innerHTML=`<div class="sheetbar"><div><span class="badge t">${esc(PART(c.part))}</span><span class="badge">${esc(c.eu?T('eu'):T('noeu'))}</span>${c.upd?'<span class="badge t">'+esc(T('updBadge',{date:ASOF}))+'</span>':''}</div><div><button class="iconbtn" id="hidep" type="button" aria-label="${esc(T('hidePanel'))}" title="${esc(T('hidePanel'))}">${CHR}</button><button class="iconbtn" id="closep" type="button" aria-label="${esc(T('close'))}" title="${esc(T('close'))}">${XI}</button></div></div>
+ s.innerHTML=`<div class="sheetbar"><div><span class="badge t">${esc(PART(c.part))}</span><span class="badge">${esc(c.eu?T('eu'):T('noeu'))}</span>${c.upd?'<span class="badge t">'+esc(T('updBadge',{date:c.upd.date?dfmt(c.upd.date):ASOF}))+'</span>':''}</div><div><button class="iconbtn" id="hidep" type="button" aria-label="${esc(T('hidePanel'))}" title="${esc(T('hidePanel'))}">${CHR}</button><button class="iconbtn" id="closep" type="button" aria-label="${esc(T('close'))}" title="${esc(T('close'))}">${XI}</button></div></div>
  <h2>${esc(c.name)}</h2><p style="margin:0;color:var(--mut)">${esc(c.agency)}</p>
  <p style="margin:10px 0 0"><b style="color:var(--ink2)">${esc(ST(c.status))}.</b> ${esc(c.statusTxt)}.</p>
  ${c.upd?`<div style="background:var(--card);border-left:4px solid var(--teal);padding:10px 12px;margin-top:12px"><b style="color:var(--ink2);font-size:14px">${esc(T('updBox'))}</b><p style="margin:4px 0 6px;font-size:15px">${esc(c.upd.txt)}</p><div style="font-size:13px">${c.upd.src.map(x=>`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`).join(' · ')}</div></div>`:''}
@@ -479,6 +513,7 @@ function sheet(){
  <h3>${esc(T('nextH'))}</h3><p style="margin:0">${esc(c.next)}</p>
  <h3>${esc(T('usesH'))}</h3><div>${c.uses.map(u=>`<span class="badge">${esc(u)}</span>`).join('')}</div>
  <h3>${esc(T('notesH'))}</h3><ul>${c.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>
+ ${qBlock(c)}
  ${c.portal.length?`<h3>${esc(T('accessH'))}</h3><ul>${c.portal.map(x=>`<li><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a></li>`).join('')}</ul>`:''}
  <div class="actions"><button class="prim" id="addc">${esc(cmp.includes(c.iso)?T('remCmp'):T('addCmp'))}</button><button class="ghost" id="clr">${esc(T('close'))}</button></div>
  <p style="font-size:13px;color:var(--mut)">${esc(T('seriesSrc'))} <a href="${esc(p.url)}" target="_blank" rel="noopener">Elevations for the Nations, ${esc(PART(c.part))}</a>, LIDAR Magazine, ${esc(dfmt(p.date))}.</p>`;
@@ -539,6 +574,7 @@ function applyLang(L,data){
   for(const f of TF)c[f]=o[f]!=null?o[f]:c._en[f];
   if(c.upd)c.upd.txt=o.upd!=null?o.upd:c._en.upd;
   c.camp.forEach((x,i)=>x.l=o.camp&&o.camp[i]!=null?o.camp[i]:x._l);}
+ for(const x of XS){const o=(data&&data.xs&&data.xs[x.iso])||{};x.name=o.name||x._en.name;x.sum=o.sum||x._en.sum;x.acc=o.acc||x._en.acc;x.ds.forEach((r,i)=>r[0]=o.ds&&o.ds[i]!=null?o.ds[i]:x._en.ds[i])}
  statics();kpis();themeBtn();dock();asideTgl();labels(true);update();compare();ups();sheet();
  try{const u=new URL(location.href);if(L==='en')u.searchParams.delete('lang');else u.searchParams.set('lang',L);history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(e){}
 }
@@ -599,13 +635,14 @@ themeBtn();
 Promise.all([fetch('data.json').then(r=>r.json()),fetch('europe.topo.json').then(r=>r.json())]).then(async([d,t])=>{
  D=d;C=d.countries;
  C.forEach(c=>{byIso[c.iso]=c;byNum[c.num]=c;(c.alias||[]).forEach(a=>byNum[a]=c);c._en={};for(const f of TF)c._en[f]=c[f];if(c.upd)c._en.upd=c.upd.txt;c.camp.forEach(x=>x._l=x.l)});
- feats=topojson.feature(t,t.objects.c).features;feats.forEach(f=>{f.c=byNum[String(f.id).replace('C','')]});
+ XS=d.xs||[];XS.forEach(x=>{x.xs=true;byX[x.iso]=x;xNum[x.num]=x;x._en={name:x.name,sum:x.sum,acc:x.acc,ds:x.ds.map(r=>r[0])}});
+ feats=topojson.feature(t,t.objects.c).features;feats.forEach(f=>{f.c=byNum[String(f.id).replace('C','')];if(!f.c)f.x=xNum[String(f.id)]});
  gc.selectAll('path').data(feats).join('path').attr('class',d=>'cty'+(d.c?' ser':' grey')).style('fill',d=>d.c?null:'var(--land)')
-  .on('mousemove',(e,d)=>d.c?hover(e,d):greyTip(e)).on('mouseleave',()=>tip.style.display='none').on('click',(e,d)=>d.c?select(d.c):openDlg());
+  .classed('xsd',d=>!!d.x).on('mousemove',(e,d)=>d.c?hover(e,d):d.x?xTip(e,d.x):greyTip(e)).on('mouseleave',()=>tip.style.display='none').on('click',(e,d)=>d.c?select(d.c):d.x?select(d.x):openDlg());
  fit();
  let L=new URLSearchParams(location.search).get('lang')||'en';try{localStorage.removeItem('atlas-lang')}catch(e){}
  await setLang(L);
- const h=location.hash.slice(1).toUpperCase();if(byIso[h])select(byIso[h],true);
+ const h=location.hash.slice(1).toUpperCase();if(byIso[h]||byX[h])select(byIso[h]||byX[h],true);
  new ResizeObserver(()=>fit()).observe($('#map'));
 }).catch(err=>{$('#sheet').innerHTML='<p class="empty">'+esc(T('loadErr'))+'</p>'});
 }
