@@ -27,7 +27,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Calibri,Carlito,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
 a{color:var(--teal2)}button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-header{background:var(--navy);color:#fff;padding:14px max(2vw,16px);display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'brand ctl' 'kpis kpis';gap:12px 24px;align-items:start;border-left:6px solid var(--teal)}
+header{background:var(--navy);color:#fff;padding:14px max(2vw,16px);display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'brand ctl';gap:12px 24px;align-items:start;border-left:6px solid var(--teal)}
 .brand{grid-area:brand}.hdrctl{grid-area:ctl}
 .brand{display:flex;gap:12px;align-items:center}
 .brand{flex-wrap:wrap}
@@ -41,7 +41,7 @@ h1{margin:0;font-size:clamp(24px,2.6vw,32px);line-height:1.05;text-wrap:balance;
 .kpi{background:var(--mid);padding:6px 12px;min-width:92px}
 .kpi strong{display:block;font-size:24px;line-height:1.1;color:var(--teal)}
 .kpi span{font-size:13px;color:#C8D4E8;white-space:nowrap}
-.app{display:grid;grid-template-columns:300px minmax(0,1fr) 360px;gap:0;min-height:600px;height:calc(100vh - 165px);max-height:900px}
+.app{display:grid;grid-template-columns:300px minmax(0,1fr) 360px;gap:0;min-height:600px;height:calc(100vh - 100px);max-height:900px}
 aside,.sheet{background:var(--panel);overflow-y:auto;padding:16px}
 aside{border-right:1px solid var(--line)}.sheet{border-left:1px solid var(--line)}
 h2{font-size:17px;color:var(--ink2);margin:0 0 8px}
@@ -189,7 +189,7 @@ aside:not(.open)>*:not(.asidetgl):not(.nodata){display:none!important}
 aside:not(.open) .nodata{margin-bottom:0}
 }
 @media(max-width:1100px){.app.nosheet{grid-template-columns:280px minmax(0,1fr)}.app{grid-template-columns:280px minmax(0,1fr);height:auto;max-height:none}.mapwrap{height:68vh;min-height:460px}.sheet{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}}
-@media(max-width:700px){.showsheet,.maphint{bottom:auto;top:calc(max(58vh,360px) - 56px)}.yearbox{left:12px}.app{display:flex;flex-direction:column}.mapwrap{order:1;height:62vh;min-height:380px}.mapwrap{height:auto;min-height:0}#map{position:relative;height:58vh;min-height:360px;display:block}.legend{position:static;max-width:none;border:0;border-top:1px solid var(--line);box-shadow:none;display:flex;flex-wrap:wrap;gap:0 14px;padding:10px 16px}.legend b{width:100%}aside{order:2;border-right:0}.sheet{order:3}header{border-left-width:4px;grid-template-columns:minmax(0,1fr);grid-template-areas:'brand' 'ctl' 'kpis'}.kpis{justify-content:flex-start}}
+@media(max-width:700px){.showsheet,.maphint{bottom:auto;top:calc(max(58vh,360px) - 56px)}.yearbox{left:12px}.app{display:flex;flex-direction:column}.mapwrap{order:1;height:62vh;min-height:380px}.mapwrap{height:auto;min-height:0}#map{position:relative;height:58vh;min-height:360px;display:block}.legend{position:static;max-width:none;border:0;border-top:1px solid var(--line);box-shadow:none;display:flex;flex-wrap:wrap;gap:0 14px;padding:10px 16px}.legend b{width:100%}aside{order:2;border-right:0}.sheet{order:3}header{border-left-width:4px;grid-template-columns:minmax(0,1fr);grid-template-areas:'brand' 'ctl'}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
@@ -207,6 +207,8 @@ table.rt th{background:var(--card);font-weight:700;color:var(--ink2);white-space
 .xscontact{font-size:14px;margin:12px 0 0}
 .cty.grey.xsd{cursor:pointer}
 .cty.grey.sel{stroke:var(--ink2);stroke-width:2px}
+.noleg .legend{display:none}.noleg .yearbox{left:12px}
+#zleg{display:flex;align-items:center;justify-content:center}#zleg[aria-pressed=false]{background:var(--navy);color:#fff;border-color:var(--navy)}
 </style>
 <script>try{var t=localStorage.getItem('atlas-theme');if(t=='light'||t=='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -218,7 +220,6 @@ table.rt th{background:var(--card);font-weight:700;color:var(--ink2);white-space
   <div class="logos"><a class="lg w" href="https://www.eaasi.eu" target="_blank" rel="noopener" title="www.eaasi.eu"><img src="logo-eaasi.png" alt="EAASI – www.eaasi.eu" width="94" height="40"></a><a class="lg d" href="https://lidarmag.com" target="_blank" rel="noopener" title="lidarmag.com"><img src="logo-lidarmag.png" alt="LIDAR Magazine – lidarmag.com" width="98" height="40"></a></div>
   <div><h1 data-i="title">European LiDAR Atlas</h1><p class="sub" id="sub"></p></div>
  </div>
- <div class="kpis" id="kpis"></div>
  <div class="hdrctl">
   <select class="langsel" id="lang" aria-label="Language">
    <option value="en">EN · English</option><option value="es">ES · Español</option><option value="pt">PT · Português</option><option value="fr">FR · Français</option><option value="it">IT · Italiano</option><option value="de">DE · Deutsch</option><option value="nl">NL · Nederlands</option>
@@ -263,7 +264,7 @@ table.rt th{background:var(--card);font-weight:700;color:var(--ink2);white-space
  <div class="mapwrap">
   <svg id="map" role="img" data-ia="mapAria" aria-label="Map of Europe coloured by the selected indicator"></svg>
   <div class="yearbox" id="yearbox"><strong id="yv">2026</strong><input type="range" id="year" min="1997" max="2030" value="2026" data-ia="yearAria" aria-label="Year"><span id="yc" style="font-size:13px;white-space:nowrap"></span></div>
-  <div class="zoom"><button id="zin" data-ia="zin" aria-label="Zoom in">+</button><button id="zout" data-ia="zout" aria-label="Zoom out">−</button><button id="zfit" data-ia="zfit" aria-label="Fit Europe" style="font-size:13px">⤢</button></div>
+  <div class="zoom"><button id="zin" data-ia="zin" aria-label="Zoom in">+</button><button id="zout" data-ia="zout" aria-label="Zoom out">−</button><button id="zfit" data-ia="zfit" aria-label="Fit Europe" style="font-size:13px">⤢</button><button id="zleg" type="button" aria-pressed="true" aria-label="Hide legend" title="Hide legend"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="5" height="4"/><rect x="3" y="10" width="5" height="4"/><rect x="3" y="16" width="5" height="4"/><path d="M11 6h10M11 12h10M11 18h10"/></svg></button></div>
   <div class="legend" id="legend"></div>
   <button class="showsheet" id="showsheet" type="button"></button>
   <div class="maphint" id="maphint"></div>
@@ -354,7 +355,7 @@ cmpEmpty:"Open a country profile and choose “Add to comparison”. Up to four 
 upsIntro:"{n} of {t} profiles were checked against public sources from 2025–2026 and updated on {date}. The others reflect the date of their series part.",
 upsWhat:"What changed",upsSrc:"Sources",active:"{n} countries active",
 light:"Light mode",dark:"Dark mode",toLight:"Switch to light mode",toDark:"Switch to dark mode",
-loadErr:"The map data could not be loaded.",canary:"Canary Islands",unit:"pts/m²",artH:"Read the articles in LIDAR Magazine",artNew:"opens in a new tab",hidePanel:"Hide panel",showPanel:"Show profile",hint:"Click a country to see its profile",noDataBtn:"Why is there no data for my country?",noDataH:"Why is there no data for my country?",noDataP:"This atlas is built on the information provided by the national mapping agencies that collaborated in the *Elevations for the Nations* articles. If you have data for your country, or know who could provide it, contact us at **info@eaasi.eu**. We will be glad to include it in the atlas and to feature you in our next article.",mailBtn:"Write to us",copyMail:"Copy address",copiedMail:"Copied ✓",closeDlg:"Close",greyTip:"Not yet in the series · click to find out why",dockOpen:"Expand panel",dockClose:"Collapse panel",fltShow:"Show filters and indicators",fltHide:"Hide filters and indicators",qH:"Data quality and format",qAcc:"Absolute accuracy (planimetric / altimetric)",qCrs:"Reference system",qFmt:"Format",qCls:"Classification (ASPRS codes)",qVeg:"Vegetation classes (low · medium · high)",qDens:"Density",qSrc:"Source: EuroSDR Official Publication No. 78 (February 2026), based on a survey of mapping agencies (August–October 2024) and a desk study up to early 2025. Not part of the Elevations for the Nations series.",regH:"Regional datasets",rgReg:"Region",rgType:"Type",rgDens:"pts/m²",rgAcc:"Accuracy plan. / alt. (m)",rgYears:"Years",tPc:"Point cloud",tDem:"Elevation model",xsBadge:"Not in the series",xsNote:"This country is not covered by the Elevations for the Nations series. The information below comes from EuroSDR Official Publication No. 78 (survey 2024–early 2025) and has not been checked with the agency.",xsTip:"Not in the series · EuroSDR data available · click to view",xsDs:"Datasets",xsDsName:"Dataset",xsAccess:"Access",xsNone:"No point cloud dataset reported.",xsContact:"Have newer data for this country? Write to info@eaasi.eu and we will be glad to include it."};
+loadErr:"The map data could not be loaded.",canary:"Canary Islands",unit:"pts/m²",artH:"Read the articles in LIDAR Magazine",artNew:"opens in a new tab",hidePanel:"Hide panel",showPanel:"Show profile",hint:"Click a country to see its profile",noDataBtn:"Why is there no data for my country?",noDataH:"Why is there no data for my country?",noDataP:"This atlas is built on the information provided by the national mapping agencies that collaborated in the *Elevations for the Nations* articles. If you have data for your country, or know who could provide it, contact us at **info@eaasi.eu**. We will be glad to include it in the atlas and to feature you in our next article.",mailBtn:"Write to us",copyMail:"Copy address",copiedMail:"Copied ✓",closeDlg:"Close",greyTip:"Not yet in the series · click to find out why",dockOpen:"Expand panel",dockClose:"Collapse panel",fltShow:"Show filters and indicators",fltHide:"Hide filters and indicators",qH:"Data quality and format",qAcc:"Absolute accuracy (planimetric / altimetric)",qCrs:"Reference system",qFmt:"Format",qCls:"Classification (ASPRS codes)",qVeg:"Vegetation classes (low · medium · high)",qDens:"Density",qSrc:"Source: EuroSDR Official Publication No. 78 (February 2026), based on a survey of mapping agencies (August–October 2024) and a desk study up to early 2025. Not part of the Elevations for the Nations series.",regH:"Regional datasets",rgReg:"Region",rgType:"Type",rgDens:"pts/m²",rgAcc:"Accuracy plan. / alt. (m)",rgYears:"Years",tPc:"Point cloud",tDem:"Elevation model",xsBadge:"Not in the series",xsNote:"This country is not covered by the Elevations for the Nations series. The information below comes from EuroSDR Official Publication No. 78 (survey 2024–early 2025) and has not been checked with the agency.",xsTip:"Not in the series · EuroSDR data available · click to view",xsDs:"Datasets",xsDsName:"Dataset",xsAccess:"Access",xsNone:"No point cloud dataset reported.",xsContact:"Have newer data for this country? Write to info@eaasi.eu and we will be glad to include it.",legHide:"Hide legend",legShow:"Show legend"};
 const LANGS=['en','es','pt','fr','it','de','nl'],COMMA=new Set(['es','pt','fr','it','de','nl']);
 let LANG='en',UI={},CACHE={};
 const T=(k,v)=>String(UI[k]??EN[k]??k).replace(/\{(\w+)\}/g,(m,x)=>v&&v[x]!=null?v[x]:m);
@@ -576,7 +577,7 @@ function applyLang(L,data){
   if(c.upd)c.upd.txt=o.upd!=null?o.upd:c._en.upd;
   c.camp.forEach((x,i)=>x.l=o.camp&&o.camp[i]!=null?o.camp[i]:x._l);}
  for(const x of XS){const o=(data&&data.xs&&data.xs[x.iso])||{};x.name=o.name||x._en.name;x.sum=o.sum||x._en.sum;x.acc=o.acc||x._en.acc;x.ds.forEach((r,i)=>r[0]=o.ds&&o.ds[i]!=null?o.ds[i]:x._en.ds[i])}
- statics();kpis();themeBtn();dock();asideTgl();labels(true);update();compare();ups();sheet();
+ statics();themeBtn();legBtn();dock();asideTgl();labels(true);update();compare();ups();sheet();
  try{const u=new URL(location.href);if(L==='en')u.searchParams.delete('lang');else u.searchParams.set('lang',L);history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(e){}
 }
 async function setLang(L){
@@ -628,6 +629,9 @@ const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 const MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>';
 const root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
 const curTheme=()=>root.dataset.theme==='dark'||root.dataset.theme==='light'?root.dataset.theme:(mq.matches?'dark':'light');
+function legBtn(){const off=$('.mapwrap').classList.contains('noleg');const l=T(off?'legShow':'legHide');const bt=$('#zleg');bt.setAttribute('aria-pressed',!off);bt.setAttribute('aria-label',l);bt.title=l}
+try{if(localStorage.getItem('atlas-legend')==='off')$('.mapwrap').classList.add('noleg')}catch(e){}
+$('#zleg').onclick=()=>{const m=$('.mapwrap');m.classList.toggle('noleg');try{localStorage.setItem('atlas-legend',m.classList.contains('noleg')?'off':'on')}catch(e){}legBtn()};
 function themeBtn(){const d=curTheme()==='dark';const b=$('#theme');b.innerHTML=(d?SUN:MOON)+'<span>'+esc(d?T('light'):T('dark'))+'</span>';b.setAttribute('aria-label',d?T('toLight'):T('toDark'))}
 $('#theme').onclick=()=>{const t=curTheme()==='dark'?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('atlas-theme',t)}catch(e){}themeBtn()};
 try{mq.addEventListener('change',themeBtn)}catch(e){}
